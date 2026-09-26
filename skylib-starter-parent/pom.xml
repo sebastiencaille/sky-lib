@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project
-	xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns="http://maven.apache.org/POM/4.1.0"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
+	xsi:schemaLocation="http://maven.apache.org/POM/4.1.0 https://maven.apache.org/xsd/maven-4.1.0.xsd">
+	<modelVersion>4.1.0</modelVersion>
 
 	<parent>
 		<groupId>org.springframework.boot</groupId>
@@ -60,7 +60,6 @@
 		<maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
 		<maven-shade-plugin.version>3.6.2</maven-shade-plugin.version>
 		<versions-maven-plugin.version>2.26.0</versions-maven-plugin.version>
-		<flatten-maven-plugin.version>1.10.1</flatten-maven-plugin.version>
 
 		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 		<maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
@@ -85,6 +84,12 @@
 
 	<dependencyManagement>
 		<dependencies>
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>${lombok.version}</version>
+                <scope>provided</scope>
+            </dependency>
 			<dependency>
 				<groupId>jakarta.el</groupId>
 				<artifactId>jakarta.el-api</artifactId>
@@ -264,7 +269,6 @@
                         core is kept, but the version of jackson-dataformat-yaml is overridden.
                         Force it to avoid discrepancies and failures
                         -->
-
 						<dependency>
 							<groupId>tools.jackson.dataformat</groupId>
 							<artifactId>jackson-dataformat-yaml</artifactId>
@@ -273,38 +277,12 @@
 					</dependencies>
 				</plugin>
 				<plugin>
-					<groupId>org.codehaus.mojo</groupId>
-					<artifactId>flatten-maven-plugin</artifactId>
-					<version>${flatten-maven-plugin.version}</version>
-					<configuration>
-						<updatePomFile>true</updatePomFile>
-						<flattenMode>resolveCiFriendliesOnly</flattenMode>
-					</configuration>
-					<executions>
-						<execution>
-							<id>flatten</id>
-							<phase>process-resources</phase>
-							<goals>
-								<goal>flatten</goal>
-							</goals>
-						</execution>
-						<execution>
-							<id>flatten.clean</id>
-							<phase>clean</phase>
-							<goals>
-								<goal>clean</goal>
-							</goals>
-						</execution>
-					</executions>
-				</plugin>
-				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-surefire-plugin</artifactId>
 					<configuration>
 						<useModulePath>false</useModulePath>
 						<argLine>@{argLine} ${surefireArgLine}
-							${surefireTestArgLine}
-						</argLine>
+							${surefireTestArgLine}</argLine>
 					</configuration>
 					<dependencies>
 						<dependency>
@@ -335,8 +313,7 @@
 					<configuration>
 						<useModulePath>false</useModulePath>
 						<argLine>@{argLine} ${surefireArgLine}
-							${surefireTestArgLine}
-						</argLine>
+							${surefireTestArgLine}</argLine>
 					</configuration>
 					<dependencies>
 						<dependency>
@@ -361,20 +338,8 @@
 						</dependency>
 					</dependencies>
 				</plugin>
-				<plugin>
-					<groupId>org.jacoco</groupId>
-					<artifactId>jacoco-maven-plugin</artifactId>
-					<version>${jacoco-maven-plugin.version}</version>
-				</plugin>
 			</plugins>
 		</pluginManagement>
-		<plugins>
-			<plugin>
-				<inherited>false</inherited>
-				<groupId>org.codehaus.mojo</groupId>
-				<artifactId>flatten-maven-plugin</artifactId>
-			</plugin>
-		</plugins>
 	</build>
 
 	<profiles>

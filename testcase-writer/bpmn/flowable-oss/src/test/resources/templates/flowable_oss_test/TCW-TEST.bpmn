@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:design="http://flowable.org/design" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://flowable.org/test" design:palette="flowable-work-process-palette">
+  <process id="TCW-TEST" name="test" isExecutable="true" flowable:candidateStarterGroups="flowableUsers" flowable:autoStoreVariables="true">
+    <extensionElements>
+      <flowable:in target="traceId" source="traceId" />
+      <flowable:candidates-type><![CDATA[all]]></flowable:candidates-type>
+      <design:stencilid><![CDATA[BPMNDiagram]]></design:stencilid>
+    </extensionElements>
+    <callActivity id="ACTIVITY_INIT" name="init" calledElement="TCW-INIT">
+      <extensionElements>
+        <flowable:in target="bpmnSteps" sourceExpression="{ &#34;a&#34;: &#34;b&#34;}" />
+        <flowable:out source="testCase" target="testCase" />
+        <design:stencilid><![CDATA[CollapsedSubprocess]]></design:stencilid>
+        <design:entry><![CDATA[TCW-INIT]]></design:entry>
+      </extensionElements>
+    </callActivity>
+    <callActivity id="ACTIVITY_ACTION_BUY" name="buy" calledElement="ACTION_buy" flowable:businessKey="BUY">
+      <extensionElements>
+        <flowable:in source="testCase" target="testCase" />
+        <flowable:in source="traceId" target="traceId" />
+        <flowable:in source="initiator" target="initiator" />
+        <flowable:out source="testCaseWithStep" target="testCase" />
+        <design:stencilid><![CDATA[CollapsedSubprocess]]></design:stencilid>
+        <design:entry><![CDATA[TCW-INIT]]></design:entry>
+      </extensionElements>
+    </callActivity>
+    <callActivity id="ACTIVITY_PUBLISH" name="TCW-PUBLISH" calledElement="TCW-PUBLISH">
+      <extensionElements>
+        <flowable:in source="testCase" target="testCase" />
+        <flowable:in source="traceId" target="traceId" />
+        <flowable:in source="initiator" target="initiator" />
+        <design:stencilid><![CDATA[CollapsedSubprocess]]></design:stencilid>
+        <design:entry><![CDATA[TCW-INIT]]></design:entry>
+      </extensionElements>
+    </callActivity>
+    <startEvent id="startnoneevent1" flowable:initiator="initiator" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:work-form-field-validation><![CDATA[false]]></flowable:work-form-field-validation>
+        <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </startEvent>
+    <endEvent id="EndNoneEvent_3">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="SequenceFlow_6" sourceRef="ACTIVITY_PUBLISH" targetRef="EndNoneEvent_3">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_7" sourceRef="ACTIVITY_ACTION_BUY" targetRef="ACTIVITY_PUBLISH">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_5" sourceRef="ACTIVITY_INIT" targetRef="ACTIVITY_ACTION_BUY">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_4" sourceRef="startnoneevent1" targetRef="ACTIVITY_INIT">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TCW-TEST">
+    <bpmndi:BPMNPlane bpmnElement="TCW-TEST" id="BPMNPlane_TCW-TEST">
+      <bpmndi:BPMNShape bpmnElement="ACTIVITY_INIT" id="BPMNShape_ACTIVITY_INIT" isExpanded="false">
+        <omgdc:Bounds height="80.0" width="100.0" x="100.0" y="60.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ACTIVITY_ACTION_BUY" id="BPMNShape_ACTIVITY_ACTION_BUY" isExpanded="false">
+        <omgdc:Bounds height="80.0" width="100.0" x="250.0" y="60.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ACTIVITY_PUBLISH" id="BPMNShape_ACTIVITY_PUBLISH" isExpanded="false">
+        <omgdc:Bounds height="80.0" width="100.0" x="300.0" y="60.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="startnoneevent1" id="BPMNShape_startnoneevent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="20.0" y="85.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="EndNoneEvent_3" id="BPMNShape_EndNoneEvent_3">
+        <omgdc:Bounds height="28.0" width="30.0" x="450.0" y="85.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_7" id="BPMNEdge_SequenceFlow_7" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="656.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="792.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_6" id="BPMNEdge_SequenceFlow_6" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="656.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="792.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_4" id="BPMNEdge_SequenceFlow_4" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="347.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="411.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_5" id="BPMNEdge_SequenceFlow_5" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="511.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="556.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

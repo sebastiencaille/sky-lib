@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "setup": "npx c8 setup --yes && npx c8 modeler install",
+    "start": "npx c8 cluster start"
+  },
+
+  "dependencies": {
+    "@camunda8/cli": "^4.6.1"
+  }
+}

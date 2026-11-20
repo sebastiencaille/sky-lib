@@ -1,0 +1,148 @@
+{
+  "components": [
+    {
+      "text": "${action.description}",
+      "type": "text",
+      "layout": {
+        "row": "Row_0pcu1jc",
+        "columns": null
+      },
+      "id": "Field_0ue7fv1"
+    },
+      {
+          "label": "Select Actor",
+          "values": [
+    #foreach($actor in $action.actors().entrySet())
+            {
+               "label": "$actor.getValue()",
+               "value": "$actor.getKey()"
+            }#if($foreach.hasNext),#end
+     #end
+     ],
+          "type": "select",
+          "layout": {
+            "row": "Row_1f3ye4x",
+            "columns": null
+          },
+          "id": "Field_Actor",
+          "key": "testStep.actorRef",
+          "defaultValue": "${action.actors().keySet().iterator().next()}"
+        }
+#if($param0.parameters.size() > 0),
+    {
+      "label": "Select Selector",
+      "values": [
+#foreach($factory in $param0.parameters)
+        {
+           "label": "$factory.description",
+           "value": "$factory.modelKey"
+        }#if($foreach.hasNext),#end
+ #end
+ ],
+      "type": "select",
+      "layout": {
+        "row": "Row_1f3ye4x",
+        "columns": null
+      },
+      "id": "Field_036mecq",
+      "key": "testStep.param0.factory",
+      "defaultValue": "${param0.parameters[0].modelKey}"
+    },
+#foreach($factory in $param0.parameters)
+    {
+      "label": "",
+      "components": [
+#foreach($parameter in $factory.parameters)
+        {
+          "label": "$parameter.label",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_0q4599n",
+            "columns": null
+          },
+          "id": "$factory.formKey-$parameter.id",
+          "key": "testStep.param0.values.$factory.formKey@@$parameter.variable",
+          "validate": {
+              "required": $parameter.required
+          }
+        }#if($foreach.hasNext),#end
+#end
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_1rif0k3",
+        "columns": null
+      },
+      "id": "$factory.modelKey",
+      "conditional": {
+         "hide": "=testStep.param0.factory != \"$factory.modelKey\""
+       }
+    }#if($foreach.hasNext),#end
+#end
+#end
+#if ($param1.parameters.size() >= 1),
+    {
+      "label": "Select Parameter",
+      "values": [
+ #foreach($factory in $param1.parameters)
+         {
+           "label": "$factory.description",
+           "value": "$factory.modelKey"
+         }#if($foreach.hasNext),#end
+  #end
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0qnclof",
+        "columns": null
+      },
+      "id": "Field_0ws1y8f",
+      "key": "testStep.param1.factory",
+      "defaultValue": "${param1.parameters[0].modelKey}"
+    },
+#foreach($factory in $param1.parameters)
+    {
+      "label": "",
+      "components": [
+#foreach($parameter in $factory.parameters())
+        {
+          "label": "$parameter.label",
+          "type": "textfield",
+          "layout": {
+            "row": "Row_0q4599n",
+            "columns": null
+          },
+          "id": "$factory.formKey-$parameter.id",
+          "key": "testStep.param1.values.$factory.formKey@@$parameter.variable",
+            "validate": {
+                "required": $parameter.required
+            }
+        }#if($foreach.hasNext),#end
+#end
+      ],
+      "showOutline": true,
+      "type": "group",
+      "layout": {
+        "row": "Row_4main",
+        "columns": null
+      },
+      "id": "$factory.modelKey",
+      "conditional": {
+         "hide": "=testStep.param1.factory != \"$factory.modelKey\""
+       }
+    }#if($foreach.hasNext),#end
+#end
+#end
+  ],
+  "type": "default",
+  "id": "$form.formKey",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "Camunda Modeler",
+    "version": "5.53.0"
+  },
+  "schemaVersion": 19
+
+}

@@ -15,15 +15,15 @@ module ch.scaille.testcase.writer.examples {
 	requires ch.scaille.testcase.writer.gui;
 	requires ch.scaille.testcase.writer.javatc.core;
 	requires ch.scaille.testcase.writer.javatc.recorder;
-	
+
 	requires ch.scaille.lib.testing.core;
 	requires ch.scaille.lib.testing.gui.pilot.selenium;
 	requires ch.scaille.lib.javabeans;
 	requires ch.scaille.lib.generator.utils;
-	requires org.junit.jupiter.api;
+
     requires spring.beans;
-    
     requires org.apiguardian.api;
+	requires transitive org.junit.jupiter.api;
 
     provides TestBootstrapService with ExampleConfigurationBootstrapService;
 	

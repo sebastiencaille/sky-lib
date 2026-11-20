@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1ninkdz" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.54.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.10.0">
+  <bpmn:process id="Process_1phdpjt" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:extensionElements />
+      <bpmn:outgoing>Flow_0gq59l1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0gq59l1" sourceRef="StartEvent_1" targetRef="Activity_1d8lfe6" />
+    <bpmn:endEvent id="Event_1k694kb">
+      <bpmn:incoming>Flow_18u3hha</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:callActivity id="Activity_02k80d8" name="Publish Test Case">
+      <bpmn:extensionElements>
+        <zeebe:calledElement processId="TCW-PUBLISH" propagateAllChildVariables="false" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1ypj5le</bpmn:incoming>
+      <bpmn:outgoing>Flow_18u3hha</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:sequenceFlow id="Flow_18u3hha" sourceRef="Activity_02k80d8" targetRef="Event_1k694kb" />
+    <bpmn:callActivity id="Activity_1d8lfe6" name="Init Test Case">
+      <bpmn:extensionElements>
+        <zeebe:calledElement processId="TCW-INIT" propagateAllChildVariables="false" />
+        <zeebe:ioMapping>
+          <zeebe:input source="={&#34;BUY_ITEM&#34;:{&#10;    &#34;actorRef&#34;: &#34;customer&#34;,&#10;    &#34;param0&#34;: {&#10;      &#34;factory&#34;: &#34;method-ch.scaille.tcwriter.examples.simple.selectors.BuyingLocationSelector.inLocalShop&#34;&#10;    },&#10;    &#34;param1&#34;: {&#10;      &#34;factory&#34;: &#34;method-ch.scaille.tcwriter.examples.simple.dto.TestItem.coffeeMachine&#34;,&#10;      &#34;values&#34;: {&#10;        &#34;PARAM-FACTORY-coffeeMachine@@methodChScailleTcwriterExamplesSimpleDtoTestItemSetNumberOfItems&#34;: &#34;1&#34;,&#10;        &#34;PARAM-FACTORY-coffeeMachine@@methodChScailleTcwriterExamplesSimpleDtoTestItemSetBrandName&#34;: &#34;A brand&#34;,&#10;        &#34;PARAM-FACTORY-coffeeMachine@@methodChScailleTcwriterExamplesSimpleDtoTestItemSetISO&#34;: &#34;&#34;&#10;      }&#10;    }&#10;  }}" target="jsonFlowSteps" />
+          <zeebe:output source="=testCase" target="testCase" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0gq59l1</bpmn:incoming>
+      <bpmn:outgoing>Flow_0c32cgv</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:sequenceFlow id="Flow_0c32cgv" sourceRef="Activity_1d8lfe6" targetRef="Task_ACTION_buy" />
+    <bpmn:callActivity id="Task_ACTION_buy" name="Buy an item">
+      <bpmn:extensionElements>
+        <zeebe:calledElement processId="ACTION_buy" propagateAllChildVariables="false" businessId="BUY_ITEM" />
+        <zeebe:ioMapping>
+          <zeebe:output source="=append(testCase.steps, consolidatedStep)" target="testCase.steps" />
+          <zeebe:output source="=context put(testCase.flowSteps, stepId, testStep)" target="testCase.flowSteps" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0c32cgv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1ypj5le</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:sequenceFlow id="Flow_1ypj5le" sourceRef="Task_ACTION_buy" targetRef="Activity_02k80d8" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1phdpjt">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="182" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1k694kb_di" bpmnElement="Event_1k694kb">
+        <dc:Bounds x="982" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0v85v82" bpmnElement="Activity_02k80d8">
+        <dc:Bounds x="770" y="80" width="80" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0clirxl" bpmnElement="Activity_1d8lfe6">
+        <dc:Bounds x="320" y="80" width="80" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Shape_ACTION_buy" bpmnElement="Task_ACTION_buy">
+        <dc:Bounds x="540" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0gq59l1_di" bpmnElement="Flow_0gq59l1">
+        <di:waypoint x="218" y="120" />
+        <di:waypoint x="320" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18u3hha_di" bpmnElement="Flow_18u3hha">
+        <di:waypoint x="850" y="120" />
+        <di:waypoint x="982" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0c32cgv_di" bpmnElement="Flow_0c32cgv">
+        <di:waypoint x="400" y="120" />
+        <di:waypoint x="540" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ypj5le_di" bpmnElement="Flow_1ypj5le">
+        <di:waypoint x="640" y="120" />
+        <di:waypoint x="770" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

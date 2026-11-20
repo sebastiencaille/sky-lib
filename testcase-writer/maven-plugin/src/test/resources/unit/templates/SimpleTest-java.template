@@ -12,21 +12,21 @@ import org.junit.jupiter.api.Test;
 
 class ${testName} {
 
-	private CustomerTestRole customer;
-	private DeliveryTestRole deliveryGuy;
+    private CustomerTestRole customer;
+    private DeliveryTestRole deliveryGuy;
 
-	@BeforeEach
-	public void prepareApis() {
-		final ExampleService testedService = new ExampleService();
-		customer = RecorderTestActors.register(new CustomerTestRole(testedService), "customer", null);
-		deliveryGuy = RecorderTestActors.register(new DeliveryTestRole(testedService), "deliveryGuy", null);
-	}
-	
-	@Test
-	void testCase() {
+    @BeforeEach
+    public void prepareApis() {
+        final ExampleService testedService = new ExampleService();
+        customer = RecorderTestActors.register(new CustomerTestRole(testedService), "customer", null);
+        deliveryGuy = RecorderTestActors.register(new DeliveryTestRole(testedService), "deliveryGuy", null);
+    }
+    
+    @Test
+    void testCase() {
         Objects.requireNonNull(customer);
         Objects.requireNonNull(deliveryGuy);
-		${testContent}
-	}
+        ${testContent}
+    }
 
 }

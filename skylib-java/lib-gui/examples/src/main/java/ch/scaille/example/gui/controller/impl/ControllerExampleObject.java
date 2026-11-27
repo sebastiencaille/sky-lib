@@ -1,5 +1,7 @@
 package ch.scaille.example.gui.controller.impl;
 
+import java.util.Map;
+
 import ch.scaille.annotations.GuiObject;
 import ch.scaille.example.gui.TestObject;
 import jakarta.validation.constraints.NotBlank;
@@ -16,5 +18,7 @@ public class ControllerExampleObject {
 	@NotBlank
 	private String stringProp;
 	private TestObject testObjectProp;
+	
+	private Map<String, String> aMapAttribute = Map.of();
 
 }

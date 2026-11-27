@@ -24,6 +24,7 @@ import com.google.common.collect.Streams;
 import org.apache.commons.lang3.NotImplementedException;
 import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.VelocityEngine;
+import org.jspecify.annotations.NonNull;
 
 public abstract class BpmnGenerator {
 
@@ -133,9 +134,7 @@ public abstract class BpmnGenerator {
 	}
 
 	public void generateActionBpmn(VelocityEngine engine, TestRole testRole, TestAction testAction) {
-		final var action = new Action("ACTION_" + shortNameOf(testAction),
-				dictionary.descriptionOf(testAction).description(), testRole.getId(), testAction.getId(),
-				actionFormOf(testAction));
+		final var action = createAction(testRole, testAction);
 
 		final var context = new VelocityContext(new HashMap<>(Map.of("action", action)));
 
@@ -146,6 +145,12 @@ public abstract class BpmnGenerator {
 			context.put("param1", buildActionParam(testAction.getParameter(1)));
 		}
 		generateFile(engine, context, "Action.bpmn.vm", action.key() + ".bpmn");
+	}
+
+	protected Action createAction(TestRole testRole, TestAction testAction) {
+		return new Action("ACTION_" + shortNameOf(testAction),
+				dictionary.descriptionOf(testAction).description(), testRole.getId(), testAction.getId(),
+				actionFormOf(testAction));
 	}
 
 	private ActionParam buildActionParam(TestApiParameter param) {

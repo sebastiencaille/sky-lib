@@ -1,14 +1,14 @@
 package ch.scaille.gui.swing;
 
 import java.awt.Point;
-import java.util.Collection;
 
 import javax.swing.JTable;
+
+import org.jspecify.annotations.Nullable;
 
 import ch.scaille.gui.swing.model.ListModelTableModel;
 import ch.scaille.javabeans.properties.ITypedProperty;
 import ch.scaille.javabeans.properties.ObjectProperty;
-import org.jspecify.annotations.Nullable;
 
 /**
  * Popup on JTable with a ListModelTableModel

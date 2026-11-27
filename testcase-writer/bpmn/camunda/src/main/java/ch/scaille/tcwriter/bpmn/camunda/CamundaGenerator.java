@@ -2,7 +2,9 @@ package ch.scaille.tcwriter.bpmn.camunda;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.apache.velocity.VelocityContext;
@@ -15,8 +17,7 @@ import ch.scaille.tcwriter.model.dictionary.TestRole;
 
 public class CamundaGenerator extends BpmnGenerator {
 
-	public record TestParameterFactoryParameterForm(String text, boolean mandatory) {
-	}
+	private final List<Action> allActions = new ArrayList<>();
 
 	public CamundaGenerator(TestDictionary dictionary, Path outputFolder) {
 		super("camunda", dictionary, outputFolder);
@@ -44,10 +45,17 @@ public class CamundaGenerator extends BpmnGenerator {
 	}
 
 	@Override
+	public void generateActionBpmn(VelocityEngine engine, TestRole testRole, TestAction testAction) {
+		allActions.add(createAction(testRole, testAction));
+		super.generateActionBpmn(engine, testRole, testAction);
+	}
+
+	@Override
 	public VelocityEngine generate() throws IOException {
-	
+		allActions.clear();
 		final var engine = super.generate();
 		generateFile(engine, new VelocityContext(), "camunda.json", "camunda.json");
+		generateFile(engine, new VelocityContext(new HashMap<>(Map.of("actions", allActions))), "processModels.bpmn.vm", "processModels.bpmn");
 		return engine;
 	}
 	

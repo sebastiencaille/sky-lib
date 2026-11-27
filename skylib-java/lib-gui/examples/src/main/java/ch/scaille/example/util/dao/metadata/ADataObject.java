@@ -1,5 +1,7 @@
 package ch.scaille.example.util.dao.metadata;
 
+import java.util.Map;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,7 +14,7 @@ public class ADataObject {
 	private static final String READ_ONLY_ATTRIBUTE = "ReadOnlyData";
 
 	private String anAttribute = "data1";
-
+	
 	public String getAReadOnlyAttribute() {
 		return READ_ONLY_ATTRIBUTE;
 	}

@@ -7,6 +7,8 @@ import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.jspecify.annotations.NullMarked;
 
+import com.beust.jcommander.internal.Nullable;
+
 import ch.scaille.generators.util.GenerationMetadata;
 import ch.scaille.generators.util.ICodeGeneratorParams;
 import ch.scaille.gui.mvc.GuiModelGenerator;
@@ -26,10 +28,10 @@ public class LibGuiGeneratorMojo extends AbstractMojo {
     private String scanPackage = "";
 
     @Parameter(property = "targetPackage")
-    private String targetPackage = "";
+    private String targetPackage = null;
 
     @Parameter(property = "targetFolder", required = true)
-    private String targetFolder = "";
+    private String targetFolder;
 
     @SneakyThrows
     @Override

@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "start": "npx c8ctl cluster start 8.10.10"
+  },
   "dependencies": {
     "@camunda8/cli": "^4.6.1"
   }

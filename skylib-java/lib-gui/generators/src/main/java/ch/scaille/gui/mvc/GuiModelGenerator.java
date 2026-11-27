@@ -44,6 +44,7 @@ public class GuiModelGenerator {
 
 			final var modelClassProcessor = new ModelClassProcessor(classFinder, params.getTargetPackage(), generationMetadata);
 			for (final var clazz : classes) {
+				System.out.println(targetFolder);
 				modelClassProcessor.process(clazz).writeToFolder(targetFolder);
 			}
 		}

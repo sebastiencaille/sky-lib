@@ -8,19 +8,29 @@
         "columns": null
       },
       "id": "Field_0ue7fv1"
+    },
+    {
+      "label": "",
+      "values": [
+#foreach($id in ${form.actors.keySet()})            {
+              "label": "${form.actors.get($id)}",
+              "value": "$id"
+            }#if($foreach.hasNext),#end
+#end
+      ],
+      "type": "select",
+      "layout": {
+        "row": "Row_0yzn72c",
+        "columns": null
+      },
+      "id": "Field_1b0p3sz",
+      "key": "testStep.actorRef",
+#set($firstActor = $form.actors.keySet().iterator().next())
+      "defaultValue": "$firstActor"
     }
 #if($param0.parameters.size() > 0),
     {
-      "text": "${param0.label}",
-      "type": "text",
-      "layout": {
-        "row": "Row_0e42bh4",
-        "columns": null
-      },
-      "id": "Field_06en9pc"
-    },
-    {
-      "label": "Select",
+      "label": "",
       "values": [
 #foreach($factory in $param0.parameters)
         {
@@ -35,8 +45,8 @@
         "columns": null
       },
       "id": "Field_036mecq",
-      "key": "testStep.param0.factory",
-      "defaultValue": "testStep.param0.factory"
+      "key": "param0.factory",
+      "defaultValue": "$param0.parameters[0].modelKey"
     },
 #foreach($factory in $param0.parameters)
     {
@@ -63,30 +73,21 @@
       },
       "id": "$factory.modelKey",
       "conditional": {
-         "hide": "=testStep.param0.factory != \"$factory.modelKey\""
+         "hide": "=param0.factory != \"$factory.modelKey\""
        }
     }#if($foreach.hasNext),#end
 #end
 #end
 #if ($param1.parameters.size() >= 1),
     {
-      "text": "${param1.label}",
-      "type": "text",
-      "layout": {
-        "row": "Row_1gym6xo",
-        "columns": null
-      },
-      "id": "Field_1v7n94p"
-    },
-    {
       "label": "Select",
       "values": [
- #foreach($factory in $param1.parameters)
+#foreach($factory in $param1.parameters)
          {
            "label": "$factory.description",
            "value": "$factory.modelKey"
          }#if($foreach.hasNext),#end
-  #end
+#end
       ],
       "type": "select",
       "layout": {
@@ -94,8 +95,8 @@
         "columns": null
       },
       "id": "Field_0ws1y8f",
-      "key": "testStep.param1.factory",
-      "defaultValue": "testStep.param1.factory"
+      "key": "param1.factory",
+      "defaultValue": "$param1.parameters[0].modelKey"
     },
 #foreach($factory in $param1.parameters)
     {
@@ -122,7 +123,7 @@
       },
       "id": "$factory.modelKey",
       "conditional": {
-         "hide": "=testStep.param1.factory != \"$factory.modelKey\""
+         "hide": "=param1.factory != \"$factory.modelKey\""
        }
     }#if($foreach.hasNext),#end
 #end

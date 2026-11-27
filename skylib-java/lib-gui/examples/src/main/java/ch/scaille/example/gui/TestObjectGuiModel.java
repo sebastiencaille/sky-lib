@@ -11,13 +11,14 @@ import ch.scaille.javabeans.IComponentLink;
 import ch.scaille.javabeans.IComponentChangeSource;
 import ch.scaille.javabeans.properties.AbstractProperty;
 import ch.scaille.javabeans.properties.Configuration;
+
 import ch.scaille.javabeans.persisters.ObjectHolder;
 import ch.scaille.javabeans.persisters.Persisters;
 
 import ch.scaille.javabeans.properties.ObjectProperty;
 import ch.scaille.javabeans.properties.IntProperty;
 
-@Generated(value = "ch.scaille.gui.maven.LibGuiGeneratorMojo", date = "2026-07-19 22:30", comments = "maven plugin")
+@Generated(value = "ch.scaille.gui.maven.LibGuiGeneratorMojo", date = "2026-11-22 16:38", comments = "maven plugin")
 
 public class TestObjectGuiModel extends GuiModel implements IObjectGuiModel<ch.scaille.example.gui.TestObject> {
    
@@ -40,8 +41,8 @@ public class TestObjectGuiModel extends GuiModel implements IObjectGuiModel<ch.s
 		aSecondValueProperty = new IntProperty(prefix + ASECOND_VALUE, this).configureTyped(
 			Configuration.persistent(currentObjectProvider, Persisters.persister(TestObject::getASecondValue, TestObject::setASecondValue)),
 			implicitConverters(TestObject.class, ASECOND_VALUE, java.lang.Integer.class));
-		aFirstValueProperty = new ObjectProperty<java.lang.String>(prefix + AFIRST_VALUE, this, null).
-				configureTyped(Configuration.persistent(currentObjectProvider, Persisters.persister(TestObject::getAFirstValue, TestObject::setAFirstValue)),
+		aFirstValueProperty = new ObjectProperty<java.lang.String>(prefix + AFIRST_VALUE, this, null).configureTyped(
+			Configuration.persistent(currentObjectProvider, Persisters.persister(TestObject::getAFirstValue, TestObject::setAFirstValue)),
 			implicitConverters(TestObject.class, AFIRST_VALUE, java.lang.String.class));
 		
 		allProperties = new AbstractProperty[]{aSecondValueProperty, aFirstValueProperty};

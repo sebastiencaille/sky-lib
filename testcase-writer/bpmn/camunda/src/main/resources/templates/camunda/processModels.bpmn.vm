@@ -18,7 +18,7 @@
  #foreach($anAction in $actions)
     <bpmn:callActivity id="Task_${anAction.key}" name="${anAction.name}">
       <bpmn:extensionElements>
-        <zeebe:calledElement processId="${anAction.key}" propagateAllChildVariables="false" />
+        <zeebe:calledElement processId="${anAction.key}" propagateAllChildVariables="false" businessId="MUST_MODIFY_Task_ACTION_buy" />
         <zeebe:ioMapping>
           <zeebe:output source="=append(testCase.steps, consolidatedStep)" target="testCase.steps" />
         </zeebe:ioMapping>

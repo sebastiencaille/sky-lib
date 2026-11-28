@@ -27,12 +27,12 @@ public class TestCaseDao extends AbstractDao implements ITestCaseDao {
 
     @Override
     @Nullable
-    public TestCase load(String testCaseName, TestDictionary dictionary) {
-        return modelDao.readTestCase(testCaseName, dictionary).orElse(null);
+    public TestCase load(String testCaseId, TestDictionary dictionary) {
+        return modelDao.readTestCase(testCaseId, dictionary).orElse(null);
     }
 
     @Override
     public void save(TestCase testCase) {
-        modelDao.writeTestCase(testCase.getName(), testCase);
+        modelDao.writeTestCase(testCase.getMetadata().getTransientId(), testCase);
     }
 }

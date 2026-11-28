@@ -8,7 +8,7 @@
           <zeebe:input source="noAuth" target="authentication.type" />
           <zeebe:input source="PUT" target="method" />
           <zeebe:input source="http://localhost:9000/api/v0/testcase" target="url" />
-          <zeebe:input source="={&#10;  X-UserContext: &#34;{}&#34;&#10;}" target="headers" />
+          <zeebe:input source="={&#10;  X-UserContext: &#34;SimpleTest&#34; &#10;}" target="headers" />
           <zeebe:input source="=false" target="followRedirects" />
           <zeebe:input source="JSON" target="documentReturnFormat.choice" />
           <zeebe:input source="=20" target="connectionTimeoutInSeconds" />

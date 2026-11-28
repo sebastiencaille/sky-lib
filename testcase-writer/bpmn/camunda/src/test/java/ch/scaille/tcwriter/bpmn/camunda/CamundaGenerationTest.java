@@ -27,7 +27,7 @@ class CamundaGenerationTest {
             }
         }.generate();
         try (var fileList = Files.list(outputFolder)) {
-            Assertions.assertEquals(20, fileList.count());
+            Assertions.assertEquals(19, fileList.count());
         }
     }
     

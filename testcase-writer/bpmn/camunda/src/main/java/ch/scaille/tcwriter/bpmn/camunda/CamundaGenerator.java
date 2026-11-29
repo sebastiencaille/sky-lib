@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.velocity.VelocityContext;
 import org.apache.velocity.app.VelocityEngine;
 
 import ch.scaille.tcwriter.bpmn.core.BpmnGenerator;
@@ -24,7 +23,7 @@ public class CamundaGenerator extends BpmnGenerator {
 	}
 
 	private void generateActionForm(VelocityEngine engine, ActionForm metadata) {
-		final var context = new VelocityContext(new HashMap<>(Map.of(ACTION, metadata)));
+		final var context = createContext(Map.of(ACTION, metadata));
 		for (int i = 0; i < metadata.parameters().size(); i++) {
 			context.put("param" + i, metadata.parameters().get(i));
 		}
@@ -54,8 +53,8 @@ public class CamundaGenerator extends BpmnGenerator {
 	public VelocityEngine generate() throws IOException {
 		allActions.clear();
 		final var engine = super.generate();
-		generateFile(engine, new VelocityContext(), "camunda.json", "camunda.json");
-		generateFile(engine, new VelocityContext(new HashMap<>(Map.of("actions", allActions))), "processModels.bpmn.vm", "processModels.bpmn");
+		generateFile(engine, createContext(), "camunda.json", "camunda.json");
+		generateFile(engine, createContext(Map.of("actions", allActions)), "processModels.bpmn.vm", "processModels.bpmn");
 		return engine;
 	}
 	

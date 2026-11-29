@@ -1,9 +1,10 @@
-package ch.scaille.tcwriter.bpmn.flowable;
+package ch.scaille.tcwriter.bpmn.flowable.test;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
+import ch.scaille.tcwriter.bpmn.flowable.FlowableGenerator;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +20,7 @@ class FlowableGenerationTest {
         final var outputFolder = Paths.get("./target/flowableModel");
         new FlowableGenerator(dictionary, outputFolder).generate();
         try (var fileList = Files.list(outputFolder)) {
-            Assertions.assertEquals(26, fileList.count());
+            Assertions.assertEquals(27, fileList.count());
         }
     }
     

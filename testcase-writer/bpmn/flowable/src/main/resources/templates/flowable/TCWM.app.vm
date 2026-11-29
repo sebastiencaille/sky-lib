@@ -1,5 +1,5 @@
 {
-  "key": "${action.key}",
+  "key": "${action.id}",
   "name": "${action.name}",
   "description": "${action.description}",
   "theme": "theme-1",

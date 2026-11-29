@@ -54,6 +54,9 @@
 					<configuration>
 						<!-- for aspectj -->
 						<useIncrementalCompilation>false</useIncrementalCompilation>
+						<compilerArgs>
+							<compilerArg>-Xlint:module</compilerArg>
+						</compilerArgs>
 						<annotationProcessorPaths>
 							<path>
 								<groupId>org.projectlombok</groupId>
@@ -79,7 +82,6 @@
 						<weaveDirectories>
 							<weaveDirectory>${project.build.directory}/classes</weaveDirectory>
 						</weaveDirectories>
-
 					</configuration>
 					<executions>
 						<execution>

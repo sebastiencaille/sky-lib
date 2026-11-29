@@ -61,7 +61,10 @@
             "columns": null
           },
           "id": "$factory.formKey-$parameter.id",
-          "key": "$factory.formKey-$parameter.variable"
+          "key": "$factory.formKey-$parameter.variable",
+          "validate": {
+              "required": $parameter.required
+          }
         }#if($foreach.hasNext),#end
 #end
       ],
@@ -111,7 +114,10 @@
             "columns": null
           },
           "id": "$factory.formKey-$parameter.id",
-          "key": "$factory.formKey-$parameter.variable"
+          "key": "$factory.formKey-$parameter.variable",
+            "validate": {
+                "required": $parameter.required
+            }
         }#if($foreach.hasNext),#end
 #end
       ],

@@ -34,7 +34,7 @@
     <bpmn:sequenceFlow id="Flow_1u3ez18" sourceRef="Activity_02k80d8" targetRef="Event_1k694kb" />
     <bpmn:callActivity id="Task_ACTION_buy" name="Buy an item">
       <bpmn:extensionElements>
-        <zeebe:calledElement processId="ACTION_buy" propagateAllChildVariables="false" businessId="Task_ACTION_buy" />
+        <zeebe:calledElement processId="ACTION_buy" propagateAllChildVariables="false" businessId="BUY_ITEM" />
         <zeebe:ioMapping>
           <zeebe:output source="=append(testCase.steps, consolidatedStep)" target="testCase.steps" />
         </zeebe:ioMapping>

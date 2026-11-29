@@ -20,10 +20,11 @@ module testcase.writer.examples {
 	requires lib.testing.gui.pilot.selenium;
 	requires lib.javabeans;
 	requires lib.generator.utils;
-	requires org.junit.jupiter.api;
     requires spring.beans;
-    
+
     requires org.apiguardian.api;
+
+	requires org.junit.jupiter.api;
 
     provides TestBootstrapService with ExampleConfigurationBootstrapService;
 	

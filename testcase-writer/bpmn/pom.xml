@@ -1,21 +1,43 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
 
-	<parent>
-		<groupId>ch.scaille.tcwriter</groupId>
-		<artifactId>testcase-writer</artifactId>
-		<version>${revision}</version>
-	</parent>
+    <parent>
+        <groupId>ch.scaille.tcwriter</groupId>
+        <artifactId>testcase-writer</artifactId>
+        <version>${revision}</version>
+    </parent>
 
-	<artifactId>testcase-writer-bpmn</artifactId>
-	<packaging>pom</packaging>
+    <artifactId>testcase-writer-bpmn</artifactId>
+    <packaging>pom</packaging>
 
-	<modules>
-		<module>core</module>
-		<module>flowable</module>
-		<module>camunda</module>
-	</modules>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>ch.scaille.tcwriter</groupId>
+                <artifactId>testcase-writer-bpmn-core</artifactId>
+                <version>${revision}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>ch.scaille.tcwriter</groupId>
+                <artifactId>testcase-writer-examples</artifactId>
+				<version>${revision}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.aspectj</groupId>
+                        <artifactId>aspectjrt</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <modules>
+        <module>core</module>
+        <module>flowable</module>
+        <module>camunda</module>
+    </modules>
 
 </project>

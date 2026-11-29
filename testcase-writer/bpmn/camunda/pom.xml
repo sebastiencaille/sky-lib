@@ -14,7 +14,6 @@
         <dependency>
             <groupId>ch.scaille.tcwriter</groupId>
             <artifactId>testcase-writer-bpmn-core</artifactId>
-            <version>${revision}</version>
         </dependency>
 
         <dependency>

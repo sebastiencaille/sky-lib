@@ -1,0 +1,41 @@
+{
+  "rows": [
+    {
+      "cols": [
+        {
+          "designInfo": {
+            "stencilSuperIds": [
+              "base-text-area"
+            ],
+            "stencilId": "cloud-text-area"
+          },
+          "size": 12,
+          "extraSettings": {
+            "validationPanelDisplay": "show",
+            "useDelay": true,
+            "delay": 200
+          },
+          "isRequired": false,
+          "enabled": true,
+          "visible": true,
+          "ignore": false,
+          "label": "Label",
+          "labelAlign": "top",
+          "tabIndex": 0,
+          "type": "textarea",
+          "id": "text-area1",
+          "value": "{{ testCase.flowableSteps }}"
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "key": "TCW-PUBLISH-FORM",
+    "name": "TCW-PUBLISH-FORM",
+    "description": null,
+    "version": "2",
+    "modelType": "form",
+    "flowableDesignVersion": 3110,
+    "palette": "flowable-work-form-palette"
+  }
+}

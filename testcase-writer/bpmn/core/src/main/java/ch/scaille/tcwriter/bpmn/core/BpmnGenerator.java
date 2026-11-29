@@ -108,18 +108,25 @@ public abstract class BpmnGenerator {
 		};
 	}
 
-	protected void generateFile(VelocityEngine engine, VelocityContext context, String template, String outputFile) {
+	private void generateVelocityFile(VelocityEngine engine, VelocityContext context, String template, String outputFile) {
 		try (var writer = Files.newBufferedWriter(outputFolder.resolve(outputFile))) {
-
-			engine.getTemplate(Paths.get("templates", flavor, template).toString()).merge(context, writer);
+			engine.getTemplate(Paths.get("templates", flavor, template).normalize().toString()).merge(context, writer);
 		} catch (IOException e) {
 			throw new IllegalStateException("Unable to write form " + outputFile, e);
 		}
 	}
 
+	protected Map<String, Object> createContext(Map<String, Object> context) {
+		return new HashMap<>(context);
+	}
+
+	protected Map<String, Object> createContext() {
+		return new HashMap<>();
+	}
+
 	protected void generateFile(VelocityEngine engine, Map<String, Object> contextMap, String template,
 			String outputFile) {
-		this.generateFile(engine, new VelocityContext(new HashMap<>(contextMap)), template, outputFile);
+		this.generateVelocityFile(engine, new VelocityContext(new HashMap<>(contextMap)), template, outputFile);
 	}
 
 	protected String actionFormOf(TestAction action) {
@@ -136,7 +143,7 @@ public abstract class BpmnGenerator {
 	public void generateActionBpmn(VelocityEngine engine, TestRole testRole, TestAction testAction) {
 		final var action = createAction(testRole, testAction);
 
-		final var context = new VelocityContext(new HashMap<>(Map.of("action", action)));
+		final Map<String, Object> context = new HashMap<>(Map.of("action", action));
 
 		if (!testAction.getParameters().isEmpty()) {
 			context.put("param0", buildActionParam(testAction.getParameter(0)));
@@ -202,7 +209,7 @@ public abstract class BpmnGenerator {
 				generateAction(engine, testRole, testAction);
 			}
 		}
-		generateFile(engine, new VelocityContext(), "TCW-PUBLISH.bpmn", "TCW-PUBLISH.bpmn");
+		generateFile(engine, Map.of(), "TCW-PUBLISH.bpmn", "TCW-PUBLISH.bpmn");
 		generateFile(engine, Map.of(), "TCW-PUBLISH-FORM.form", "TCW-PUBLISH-FORM.form");
 		return engine;
 	}

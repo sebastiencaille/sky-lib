@@ -15,5 +15,6 @@ public interface ITypedProperty<T extends @Nullable Object>
 
     IChainBuilderFactory<T> createBindingChain();
 
+	T getObjectValue();
 
 }

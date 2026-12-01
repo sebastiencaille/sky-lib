@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:design="http://flowable.org/design" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://flowable.org/test" exporter="Flowable Design" exporterVersion="CLOUD-TRIAL-2026.1.1" design:palette="flowable-work-process-palette">
+  <process id="TCW-TEST" name="test" isExecutable="true" flowable:candidateStarterGroups="flowableUser">
+    <extensionElements>
+      <flowable:candidates-type><![CDATA[all]]></flowable:candidates-type>
+      <design:stencilid><![CDATA[BPMNDiagram]]></design:stencilid>
+      <design:creationdate><![CDATA[2026-11-29T20:17:55.726Z]]></design:creationdate>
+      <design:modificationdate><![CDATA[2026-11-29T20:20:38.695Z]]></design:modificationdate>
+    </extensionElements>
+    <subProcess id="CollapsedSubprocess_1" name="Buy">
+      <extensionElements>
+        <design:stencilid><![CDATA[CollapsedSubprocess]]></design:stencilid>
+        <design:entry><![CDATA[ACTION_buy]]></design:entry>
+      </extensionElements>
+      <userTask id="ACTION_buy_FormTask_2" name="Buy an item" flowable:assignee="${initiator}" flowable:formKey="ACTION-FORM-buy" flowable:formFieldValidation="false">
+        <extensionElements>
+          <flowable:executionListener event="start" expression="${self.setVariable('testStep', root.testCase.get('flowSteps').optional(bpmn:getBusinessKey()).orElse(json:object()))}"></flowable:executionListener>
+          <flowable:task-candidates-type><![CDATA[all]]></flowable:task-candidates-type>
+          <design:stencilid><![CDATA[FormTask]]></design:stencilid>
+          <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+        </extensionElements>
+      </userTask>
+      <scriptTask id="ACTION_buy_ScriptTask_12" name="Consolidate" scriptFormat="javascript" flowable:resultVariable="consolidatedStep" flowable:autoStoreVariables="false">
+        <extensionElements>
+          <flowable:in sourceExpression="${self.getBusinessKey()}" target="businessKey"></flowable:in>
+          <flowable:in source="testStep" target="step"></flowable:in>
+          <flowable:in sourceExpression="${testStep.param0}" target="param0"></flowable:in>
+          <flowable:in sourceExpression="${testStep.param1}" target="param1"></flowable:in>
+          <flowable:in sourceExpression="${root.testCase.steps}" target="testCaseSteps"></flowable:in>
+          <flowable:in sourceExpression="${root.testCase.flowSteps}" target="testCaseFlowSteps"></flowable:in>
+          <flowable:executionListener event="end" expression="${root.testCase.steps.add(consolidatedStep)}"></flowable:executionListener>
+          <flowable:executionListener event="end" expression="${root.testCase.flowSteps.put(bpmn:getBusinessKey(), testStep)}"></flowable:executionListener>
+          <design:stencilid><![CDATA[ScriptTask]]></design:stencilid>
+          <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+        </extensionElements>
+        <script><![CDATA[
+var params = [];
+
+/**
+ * Builds a TestParameterValue and its nested complex values.
+ * @param {string} index        parameter index (used in the id)
+ * @param {string} apiParamId   apiParameterId of the top-level parameter
+ * @param {object} param        input node (has "factory" and "values")
+ * @param {object} mappings     key -> id / id -> type mappings
+ */
+function buildTestApiParam(index, apiParamId, param, mappings) {
+    var tcwParam = {
+        id: 'param' + index + '-' + businessKey,
+        tcDataType: 'TestParameterValue',
+        apiParameterId: apiParamId,
+        testParameterFactoryRef: param.get('factory').asText(),
+        complexTypeValues: {}
+    };
+
+    var values = param.get('values');
+    if (values) {
+        values.properties().forEach(function (prop) {
+            var paramId = mappings[prop.getKey()];
+            tcwParam.complexTypeValues[paramId] = {
+                id: paramId,
+                tcDataType: 'TestParameterValue',
+                apiParameterId: paramId,
+                testParameterFactoryRef: mappings[paramId], // the type
+                simpleValue: prop.getValue().asText(),
+                complexTypeValues: {}
+            };
+        });
+    }
+    return tcwParam;
+}
+
+/**
+ * Builds a TestParameterValue and its nested complex values.
+ * @param {string} index        parameter index (used in the id)
+ * @param {string} apiParamId   apiParameterId of the top-level parameter
+ * @param {object} param        input node (has "factory" and "values")
+ * @param {object} mappings     key -> id / id -> type mappings
+ */
+function buildSimpleParam(index, apiParamId, param, mappings) {
+    var tcwParam = {
+        id: 'param' + index + '-' + businessKey,
+        tcDataType: 'TestParameterValue',
+        simpleValue: param.getValue().asText(),
+        apiParameterId: apiParamId,
+        testParameterFactoryRef: param.get('factory').asText(),
+        complexTypeValues: {}
+    };
+    return tcwParam;
+}
+
+var param0mappings = [];
+param0mappings['paramChScailleTcwriterExamplesSimpleSelectorsBuyingLocationSelectorOnInternet0'] = 'param-ch.scaille.tcwriter.examples.simple.selectors.BuyingLocationSelector.onInternet-0';
+param0mappings['param-ch.scaille.tcwriter.examples.simple.selectors.BuyingLocationSelector.onInternet-0'] = 'java.lang.String';
+
+params.push(buildTestApiParam(0, 'param-ch.scaille.tcwriter.examples.simple.CustomerTestRole.buy-0', param0, param0mappings));
+
+
+var param1mappings = [];
+param1mappings['methodChScailleTcwriterExamplesSimpleDtoTestItemSetBrandName'] = 'method-ch.scaille.tcwriter.examples.simple.dto.TestItem.setBrandName';
+param1mappings['method-ch.scaille.tcwriter.examples.simple.dto.TestItem.setISO'] = 'boolean';
+param1mappings['paramChScailleTcwriterExamplesSimpleDtoTestItemCoffeeMachineOfBrand0'] = 'param-ch.scaille.tcwriter.examples.simple.dto.TestItem.coffeeMachineOfBrand-0';
+param1mappings['method-ch.scaille.tcwriter.examples.simple.dto.TestItem.setBrandName'] = 'java.lang.String';
+param1mappings['method-ch.scaille.tcwriter.examples.simple.dto.TestItem.setNumberOfItems'] = 'int';
+param1mappings['methodChScailleTcwriterExamplesSimpleDtoTestItemSetNumberOfItems'] = 'method-ch.scaille.tcwriter.examples.simple.dto.TestItem.setNumberOfItems';
+param1mappings['methodChScailleTcwriterExamplesSimpleDtoTestItemSetISO'] = 'method-ch.scaille.tcwriter.examples.simple.dto.TestItem.setISO';
+param1mappings['param-ch.scaille.tcwriter.examples.simple.dto.TestItem.coffeeMachineOfBrand-0'] = 'java.lang.String';
+
+params.push(buildTestApiParam(1, 'param-ch.scaille.tcwriter.examples.simple.CustomerTestRole.buy-1', param1, param0mappings));
+
+var consolidatedStep = {
+	roleRef: 'role-ch.scaille.tcwriter.examples.simple.CustomerTestRole',
+    actorRef: step.get('actor').asText(),
+	actionRef: 'method-ch.scaille.tcwriter.examples.simple.CustomerTestRole.buy',
+	classifier: 'PREPARATION',
+	ordinal: testCaseSteps.size() + 1,
+    parametersValue: params,
+};
+
+flw.json.stringToJson(JSON.stringify(consolidatedStep))
+
+]]></script>
+      </scriptTask>
+      <startEvent id="ACTION_buy_startnoneevent1" flowable:initiator="initiator" flowable:formFieldValidation="false">
+        <extensionElements>
+          <flowable:work-form-field-validation><![CDATA[false]]></flowable:work-form-field-validation>
+          <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
+        </extensionElements>
+      </startEvent>
+      <endEvent id="ACTION_buy_EndNoneEvent_2">
+        <extensionElements>
+          <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+        </extensionElements>
+      </endEvent>
+      <sequenceFlow id="ACTION_buy_SequenceFlow_10" sourceRef="ACTION_buy_FormTask_2" targetRef="ACTION_buy_ScriptTask_12">
+        <extensionElements>
+          <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="ACTION_buy_SequenceFlow_14" sourceRef="ACTION_buy_ScriptTask_12" targetRef="ACTION_buy_EndNoneEvent_2">
+        <extensionElements>
+          <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="ACTION_buy_SequenceFlow_13" sourceRef="ACTION_buy_startnoneevent1" targetRef="ACTION_buy_FormTask_2">
+        <extensionElements>
+          <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        </extensionElements>
+      </sequenceFlow>
+    </subProcess>
+    <subProcess id="CollapsedSubprocess_2" name="init">
+      <extensionElements>
+        <design:stencilid><![CDATA[CollapsedSubprocess]]></design:stencilid>
+        <design:entry><![CDATA[TCW-INIT]]></design:entry>
+      </extensionElements>
+      <scriptTask id="TCW-INIT_ScriptTask_1" name="Init Test Case" scriptFormat="javascript" flowable:autoStoreVariables="false">
+        <extensionElements>
+          <flowable:in sourceExpression="${root.getVariable('testCaseValues')}" target="testCaseValues"></flowable:in>
+          <flowable:executionListener event="end" expression="${root.setVariable('testCase', testCase)}"></flowable:executionListener>
+          <design:stencilid><![CDATA[ScriptTask]]></design:stencilid>
+          <design:stencilsuperid><![CDATA[Task]]></design:stencilsuperid>
+        </extensionElements>
+        <script><![CDATA[
+var testCase = {
+    flowSteps: {},
+    steps: [],
+    pkgAndClassName: "ch.scaille.tcwriter.flowableBpmnTest",
+    metadata: {
+        tags: [ 
+    "SimpleTest",
+        ],
+        // TODO should come from a actionForm
+        description: "A bpmn version of the test example (flowable flavor)",
+        transientId: "BpmnTest1"
+    }
+};
+var jsonTestCase = flw.json.stringToJson(JSON.stringify(testCase)).get();
+
+if (testCaseValues) {
+  var flowSteps = flw.json.stringToJson(testCaseValues).path("flowSteps").get();
+  if (!flowSteps.isMissingNode()) {
+      jsonTestCase.withObjectProperty("flowSteps").setAll(flowSteps);
+  }
+}
+
+execution.setVariable("testCase", jsonTestCase);
+
+]]></script>
+      </scriptTask>
+      <startEvent id="TCW-INIT_startnoneevent1" flowable:initiator="initiator" flowable:formFieldValidation="false">
+        <extensionElements>
+          <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
+        </extensionElements>
+      </startEvent>
+      <endEvent id="TCW-INIT_EndNoneEvent_3">
+        <extensionElements>
+          <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+        </extensionElements>
+      </endEvent>
+      <sequenceFlow id="TCW-INIT_SequenceFlow_6" sourceRef="TCW-INIT_ScriptTask_1" targetRef="TCW-INIT_EndNoneEvent_3">
+        <extensionElements>
+          <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        </extensionElements>
+      </sequenceFlow>
+      <sequenceFlow id="TCW-INIT_SequenceFlow_4" sourceRef="TCW-INIT_startnoneevent1" targetRef="TCW-INIT_ScriptTask_1">
+        <extensionElements>
+          <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+        </extensionElements>
+      </sequenceFlow>
+    </subProcess>
+    <startEvent id="startnoneevent1" flowable:initiator="initiator" flowable:formFieldValidation="false">
+      <extensionElements>
+        <flowable:work-form-field-validation><![CDATA[false]]></flowable:work-form-field-validation>
+        <design:stencilid><![CDATA[StartNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </startEvent>
+    <endEvent id="EndNoneEvent_3">
+      <extensionElements>
+        <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
+      </extensionElements>
+    </endEvent>
+    <sequenceFlow id="SequenceFlow_6" sourceRef="CollapsedSubprocess_1" targetRef="EndNoneEvent_3">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_5" sourceRef="CollapsedSubprocess_2" targetRef="CollapsedSubprocess_1">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_4" sourceRef="startnoneevent1" targetRef="CollapsedSubprocess_2">
+      <extensionElements>
+        <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
+      </extensionElements>
+    </sequenceFlow>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_TCW-TEST">
+    <bpmndi:BPMNPlane bpmnElement="TCW-TEST" id="BPMNPlane_TCW-TEST">
+      <bpmndi:BPMNShape bpmnElement="CollapsedSubprocess_1" id="BPMNShape_CollapsedSubprocess_1" isExpanded="false">
+        <omgdc:Bounds height="80.0" width="100.0" x="556.0" y="236.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="CollapsedSubprocess_2" id="BPMNShape_CollapsedSubprocess_2" isExpanded="false">
+        <omgdc:Bounds height="80.0" width="100.0" x="411.0" y="236.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="startnoneevent1" id="BPMNShape_startnoneevent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="317.0" y="261.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="EndNoneEvent_3" id="BPMNShape_EndNoneEvent_3">
+        <omgdc:Bounds height="28.0" width="28.0" x="792.0" y="262.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_6" id="BPMNEdge_SequenceFlow_6" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="656.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="792.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_4" id="BPMNEdge_SequenceFlow_4" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="347.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="411.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="SequenceFlow_5" id="BPMNEdge_SequenceFlow_5" flowable:sourceDockerX="50.0" flowable:sourceDockerY="40.0" flowable:targetDockerX="50.0" flowable:targetDockerY="40.0">
+        <omgdi:waypoint x="511.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="556.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CollapsedSubprocess_2">
+    <bpmndi:BPMNPlane bpmnElement="CollapsedSubprocess_2" id="BPMNPlane_CollapsedSubprocess_2">
+      <bpmndi:BPMNShape bpmnElement="TCW-INIT_ScriptTask_1" id="BPMNShape_TCW-INIT_ScriptTask_1">
+        <omgdc:Bounds height="80.0" width="100.0" x="506.0" y="236.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="TCW-INIT_startnoneevent1" id="BPMNShape_TCW-INIT_startnoneevent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="317.0" y="261.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="TCW-INIT_EndNoneEvent_3" id="BPMNShape_TCW-INIT_EndNoneEvent_3">
+        <omgdc:Bounds height="28.0" width="28.0" x="828.0" y="262.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="TCW-INIT_SequenceFlow_6" id="BPMNEdge_TCW-INIT_SequenceFlow_6" flowable:sourceDockerX="606.0" flowable:sourceDockerY="276.0" flowable:targetDockerX="14.0" flowable:targetDockerY="14.0">
+        <omgdi:waypoint x="606.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="828.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="TCW-INIT_SequenceFlow_4" id="BPMNEdge_TCW-INIT_SequenceFlow_4" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="506.0" flowable:targetDockerY="276.0">
+        <omgdi:waypoint x="347.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="506.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_CollapsedSubprocess_1">
+    <bpmndi:BPMNPlane bpmnElement="CollapsedSubprocess_1" id="BPMNPlane_CollapsedSubprocess_1">
+      <bpmndi:BPMNShape bpmnElement="ACTION_buy_FormTask_2" id="BPMNShape_ACTION_buy_FormTask_2">
+        <omgdc:Bounds height="80.0" width="100.0" x="695.0" y="236.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ACTION_buy_ScriptTask_12" id="BPMNShape_ACTION_buy_ScriptTask_12">
+        <omgdc:Bounds height="80.0" width="100.0" x="968.0" y="236.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ACTION_buy_startnoneevent1" id="BPMNShape_ACTION_buy_startnoneevent1">
+        <omgdc:Bounds height="30.0" width="30.0" x="559.0" y="261.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="ACTION_buy_EndNoneEvent_2" id="BPMNShape_ACTION_buy_EndNoneEvent_2">
+        <omgdc:Bounds height="28.0" width="28.0" x="1343.0" y="262.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="ACTION_buy_SequenceFlow_10" id="BPMNEdge_ACTION_buy_SequenceFlow_10" flowable:sourceDockerX="795.0" flowable:sourceDockerY="276.0" flowable:targetDockerX="968.0" flowable:targetDockerY="276.0">
+        <omgdi:waypoint x="795.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="968.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="ACTION_buy_SequenceFlow_14" id="BPMNEdge_ACTION_buy_SequenceFlow_14" flowable:sourceDockerX="1068.0" flowable:sourceDockerY="276.0" flowable:targetDockerX="1343.0" flowable:targetDockerY="276.0">
+        <omgdi:waypoint x="1068.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="1343.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="ACTION_buy_SequenceFlow_13" id="BPMNEdge_ACTION_buy_SequenceFlow_13" flowable:sourceDockerX="15.0" flowable:sourceDockerY="15.0" flowable:targetDockerX="695.0" flowable:targetDockerY="276.0">
+        <omgdi:waypoint x="589.0" y="276.0"></omgdi:waypoint>
+        <omgdi:waypoint x="695.0" y="276.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

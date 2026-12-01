@@ -24,7 +24,7 @@ module testcase.writer.examples {
 
     requires org.apiguardian.api;
 
-	requires org.junit.jupiter.api;
+	requires transitive org.junit.jupiter.api;
 
     provides TestBootstrapService with ExampleConfigurationBootstrapService;
 	

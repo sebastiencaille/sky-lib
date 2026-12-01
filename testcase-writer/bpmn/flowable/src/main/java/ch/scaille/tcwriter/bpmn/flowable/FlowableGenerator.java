@@ -55,9 +55,6 @@ public class FlowableGenerator extends BpmnGenerator {
 	public VelocityEngine generate() throws IOException {
 		final var engine = super.generate();
 
-		generateFile(engine, createContext(), "service-TCW-REST-API.service", "service-TCW-REST-API.service");
-		generateFile(engine, createContext(), "template-TCW-BODY-JSON.tpl", "template-TCW-BODY-JSON.tpl");
-
 		try (final var files = Files.list(outputFolder)) {
 			final var appContext = createContext(Map.of(ACTION,
 					new TestDictionaryMetadata("TCW-SIMPLE-EXAMPLE", "TCW-SIMPLE-EXAMPLE", "Simple example"),

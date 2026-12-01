@@ -8,12 +8,35 @@
       <design:modificationdate><![CDATA[2026-02-26T21:42:49.202Z]]></design:modificationdate>
       <design:securitypolicy><![CDATA[TCW-SEC-001]]></design:securitypolicy>
     </bpmn:extensionElements>
-    <bpmn:serviceTask id="ServiceRegistryTask_3" name="Publish to TC Writer" flowable:delegateExpression="${serviceRegistryService}" flowable:type="service-registry" flowable:extensionId="ServiceRegistryTask">
+    <bpmn:serviceTask id="HttpTask_TCWPublish" name="Publish to TC Writer" flowable:type="http">
       <bpmn:extensionElements>
-        <flowable:serviceMapping serviceModelKey="TCW-REST-API" operationKey="TCW-PUBLISH" failStatusCodes="400,401,404,405,500,502,503"></flowable:serviceMapping>
-        <flowable:inputParameter name="testCase" value="${parent.testCase}"></flowable:inputParameter>
-        <design:stencilid><![CDATA[ServiceRegistryTask]]></design:stencilid>
-        <design:stencilsuperid><![CDATA[ServiceTask]]></design:stencilsuperid>
+        <flowable:field name="requestMethod">
+          <flowable:string><![CDATA[POST]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="requestUrl">
+          <flowable:expression><![CDATA[http://localhost:9000/api/rest/v0/]]></flowable:expression>
+        </flowable:field>
+        <flowable:field name="requestHeaders">
+          <flowable:expression><![CDATA[Content-Type: application/json
+Accept: application/json
+X-UserContext: SimpleTest
+]]></flowable:expression>
+        </flowable:field>
+        <flowable:field name="requestBody">
+          <flowable:expression><![CDATA[${testCase}]]></flowable:expression>
+        </flowable:field>
+        <flowable:field name="failStatusCodes">
+          <flowable:string><![CDATA[400,401,404,405,500,502,503]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="requestTimeout">
+          <flowable:string><![CDATA[30000]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="saveResponseParameters">
+          <flowable:string><![CDATA[true]]></flowable:string>
+        </flowable:field>
+        <flowable:field name="resultVariablePrefix">
+          <flowable:string><![CDATA[tcwPublish]]></flowable:string>
+        </flowable:field>
       </bpmn:extensionElements>
     </bpmn:serviceTask>
     <bpmn:userTask id="FormTask_3" name="Show JSON" flowable:assignee="${initiator}" flowable:formKey="TCW-PF004" flowable:formFieldValidation="false">
@@ -34,21 +57,21 @@
         <design:stencilid><![CDATA[EndNoneEvent]]></design:stencilid>
      </bpmn:extensionElements>
     </bpmn:endEvent>
-    <bpmn:sequenceFlow id="SequenceFlow_3" sourceRef="ServiceRegistryTask_3" targetRef="EndNoneEvent_2">
+    <bpmn:sequenceFlow id="SequenceFlow_3" sourceRef="HttpTask_TCWPublish" targetRef="EndNoneEvent_2">
      <bpmn:extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
      </bpmn:extensionElements>
     </bpmn:sequenceFlow>
-    <bpmn:sequenceFlow id="SequenceFlow_4" sourceRef="FormTask_3" targetRef="ServiceRegistryTask_3">
+    <bpmn:sequenceFlow id="SequenceFlow_4" sourceRef="FormTask_3" targetRef="HttpTask_TCWPublish">
      <bpmn:extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
      </bpmn:extensionElements>
     </bpmn:sequenceFlow>
-    <sequenceFlow id="SequenceFlow_5" sourceRef="startnoneevent1" targetRef="FormTask_3">
+    <bpmn:sequenceFlow id="SequenceFlow_5" sourceRef="startnoneevent1" targetRef="FormTask_3">
      <bpmn:extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
      </bpmn:extensionElements>
-    </sequenceFlow>
+    </bpmn:sequenceFlow>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_TCW-PUBLISH">
     <bpmndi:BPMNPlane bpmnElement="TCW-PUBLISH" id="BPMNPlane_TCW-PUBLISH">

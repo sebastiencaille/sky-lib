@@ -6,6 +6,7 @@ import java.util.Collection;
 import javax.swing.JTable;
 
 import ch.scaille.gui.swing.model.ListModelTableModel;
+import ch.scaille.javabeans.properties.ITypedProperty;
 import ch.scaille.javabeans.properties.ObjectProperty;
 import org.jspecify.annotations.Nullable;
 
@@ -23,11 +24,11 @@ public abstract class AbstractJTablePopup<T> extends AbstractPopup<T> {
 	private final JTable table;
 	private final ListModelTableModel<T, ?> model;
 	@Nullable
-	private final ObjectProperty<? extends Collection<T>> selections;
+	private final ITypedProperty<? extends Collection<T>> selections;
 
 	protected AbstractJTablePopup(final JTable table, final ListModelTableModel<T, ?> model,
 	                              @Nullable final ObjectProperty<@Nullable T> lastSelected,
-	                              @Nullable final ObjectProperty<? extends Collection<T>> selections) {
+	                              @Nullable final ITypedProperty<? extends Collection<T>> selections) {
 		super(lastSelected);
 		this.table = table;
 		this.model = model;
@@ -37,8 +38,8 @@ public abstract class AbstractJTablePopup<T> extends AbstractPopup<T> {
 	@Override
 	protected T getValueForPopup(final Point p) {
 		final var objectToSelect = model.getObjectAtRow(table.rowAtPoint(p));
-		var selected = selections != null && selections.getValue() != null
-				&& selections.getValue().contains(objectToSelect);
+		var selected = selections != null && selections.getObjectValue() != null
+				&& selections.getObjectValue().contains(objectToSelect);
 		selected |= lastSelected != null && lastSelected.getValue() == objectToSelect;
 
 		if (!selected) {

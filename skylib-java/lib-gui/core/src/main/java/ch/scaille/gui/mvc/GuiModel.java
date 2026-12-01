@@ -19,7 +19,6 @@ import lombok.Builder;
 import lombok.Getter;
 
 @Getter
-
 public class GuiModel implements IPropertiesOwner {
 
 	public interface ImplicitConvertProvider {
@@ -94,7 +93,7 @@ public class GuiModel implements IPropertiesOwner {
 	 * Creates a property that uses implicit converters. 
 	 */
 	public <T, U> Consumer<ITypedProperty<U>> implicitConverters(Class<T> modelClass, String attributeName,
-																 Class<U> attributeClass) {
+																 Class<?> attributeClass) {
 		return p -> configuration.getImplicitConverters()
 				.stream()
 				.map(c -> c.create(modelClass, p, attributeName, attributeClass))

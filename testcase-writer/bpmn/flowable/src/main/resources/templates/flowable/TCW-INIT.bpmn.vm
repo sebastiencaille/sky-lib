@@ -56,14 +56,14 @@ execution.setVariable("testCase", jsonTestCase);
       </bpmn:extensionElements>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="SequenceFlow_6" sourceRef="ScriptTask_1" targetRef="EndNoneEvent_3">
-      <extensionElements>
+      <bpmn:extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
-      </extensionElements>
+      </bpmn:extensionElements>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="SequenceFlow_4" sourceRef="startnoneevent1" targetRef="ScriptTask_1">
-      <extensionElements>
+      <bpmn:extensionElements>
         <design:stencilid><![CDATA[SequenceFlow]]></design:stencilid>
-      </extensionElements>
+      </bpmn:extensionElements>
     </bpmn:sequenceFlow>
   </bpmn:process>
   <bpmndi:BPMNDiagram id="BPMNDiagram_TCW-INIT">

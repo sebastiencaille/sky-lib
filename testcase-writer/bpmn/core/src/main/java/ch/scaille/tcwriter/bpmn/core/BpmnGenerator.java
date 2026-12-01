@@ -1,9 +1,11 @@
 package ch.scaille.tcwriter.bpmn.core;
 
 import java.io.IOException;
+import java.nio.file.CopyOption;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -108,9 +110,9 @@ public abstract class BpmnGenerator {
 		};
 	}
 
-	private void generateVelocityFile(VelocityEngine engine, VelocityContext context, String template, String outputFile) {
-		try (var writer = Files.newBufferedWriter(outputFolder.resolve(outputFile))) {
-			engine.getTemplate(Paths.get("templates", flavor, template).normalize().toString()).merge(context, writer);
+	private void generateVelocityFile(VelocityEngine engine, VelocityContext context, String template, Path outputFile) {
+		try (var writer = Files.newBufferedWriter(outputFile)) {
+			engine.getTemplate(template).merge(context, writer);
 		} catch (IOException e) {
 			throw new IllegalStateException("Unable to write form " + outputFile, e);
 		}
@@ -126,7 +128,17 @@ public abstract class BpmnGenerator {
 
 	protected void generateFile(VelocityEngine engine, Map<String, Object> contextMap, String template,
 			String outputFile) {
-		this.generateVelocityFile(engine, new VelocityContext(new HashMap<>(contextMap)), template, outputFile);
+		final var templateResource = Paths.get("templates", flavor, template).normalize().toString();
+		final var output = outputFolder.resolve(outputFile);
+		if (template.endsWith(".vm")) {
+			this.generateVelocityFile(engine, new VelocityContext(new HashMap<>(contextMap)), templateResource, output);
+		} else {
+            try {
+                Files.copy(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResourceAsStream(templateResource), "Template not found: " + templateResource), output, StandardCopyOption.REPLACE_EXISTING);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
 	}
 
 	protected String actionFormOf(TestAction action) {

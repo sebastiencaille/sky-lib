@@ -5,10 +5,9 @@ import static ch.scaille.gui.swing.jtable.TableColumnWithPolicy.fixedTextLength;
 import static ch.scaille.gui.swing.jtable.TableColumnWithPolicy.percentOfAvailableSpace;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Font;
 import java.awt.Graphics;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.Serial;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -19,7 +18,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
-import javax.swing.table.DefaultTableCellRenderer;
 
 import ch.scaille.gui.model.ListModel;
 import ch.scaille.gui.model.views.ListViews;
@@ -29,6 +27,7 @@ import ch.scaille.gui.swing.jtable.TableColumnWithPolicy;
 import ch.scaille.tcwriter.gui.frame.TCWriterController;
 import ch.scaille.tcwriter.gui.steps.StepsTableModel.Column;
 import ch.scaille.tcwriter.model.testcase.TestStep;
+import ch.scaille.tcwriter.model.testexec.StepStatus;
 
 public class StepsTable extends JPanel {
 
@@ -39,12 +38,14 @@ public class StepsTable extends JPanel {
 
 	private final JTable stepsJTable;
 
+	private final HumanReadableRenderer humanReadableRenderer = new HumanReadableRenderer();
+	
 	public StepsTable(final TCWriterController controller) {
+		setLayout(new BorderLayout());
+		
 		final var model = controller.getModel();
-
 		final var steps = new ListModel<>(ListViews.sorted(Comparator.comparingInt(TestStep::getOrdinal)));
 
-		setLayout(new BorderLayout());
 		stepsTableModel = new StepsTableModel(model.getTestCase(), steps, controller.getTestRemoteControl());
 
 		controller.getTestRemoteControl().setStepListener(
@@ -59,7 +60,7 @@ public class StepsTable extends JPanel {
 			protected void paintChildren(final Graphics g) {
 				super.paintChildren(g);
 				CellRendererPane toDraw = null;
-				for (final Component component : getComponents()) {
+				for (final var component : getComponents()) {
 					if (component instanceof CellRendererPane pane) {
 						toDraw = pane;
 					}
@@ -77,22 +78,7 @@ public class StepsTable extends JPanel {
 					g.drawLine(toPaintHR.x, toPaintHR.y + toPaintHR.height - 1, toPaintHR.width,
 							toPaintHR.y + toPaintHR.height - 1);
 
-					final var renderer = new DefaultTableCellRenderer() {
-						
-						@Serial
-                        private static final long serialVersionUID = 2857485822815100155L;
-
-						@Override
-						public Component getTableCellRendererComponent(final JTable table, final Object value,
-								final boolean isSelected, final boolean hasFocus, final int row, final int column) {
-							super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-							setText(stepsTableModel.getHumanReadable(row));
-							setFont(getFont().deriveFont(Font.BOLD));
-							return this;
-						}
-
-					};
-					final Component component = prepareRenderer(renderer, i, 2);
+					final var component = prepareRenderer(humanReadableRenderer, i, 2);
 					component.setSize(toPaintHR.getSize());
 					g.setColor(getGridColor().brighter());
 
@@ -110,39 +96,33 @@ public class StepsTable extends JPanel {
 		columnModel.install();
 		Arrays.stream(Column.values()).forEach(c -> stepsJTable.getColumn(c).setCellRenderer(new StepsCellRenderer()));
 		columnModel.configureColumn(TableColumnWithPolicy.fixedWidth(Column.BREAKPOINT, 20)
-				.with(new StepStatusRenderer(), new StepStatusEditor()));
+				.with(new StepStatusRenderer()));
 		columnModel.configureColumn(
-				fixedTextLength(Column.ORDINAL, 2, TableColumnWithPolicy.SAMPLE_NUMBERS,
-						TableColumnWithPolicy.DEFAULT_MARGIN).with(new DefaultTableCellRenderer() {
-							@Serial
-                            private static final long serialVersionUID = -8917034957019159554L;
+					fixedTextLength(Column.ORDINAL, 2, TableColumnWithPolicy.SAMPLE_NUMBERS,
+						TableColumnWithPolicy.DEFAULT_MARGIN)
+				.with(new StepIndexCellRenderer(steps)));
+		columnModel.configureColumn(fixedTextLength(Column.ACTOR, 15)
+				.with(new StepsCellRenderer()));
+		columnModel.configureColumn(percentOfAvailableSpace(Column.SELECTOR, 50)
+				.with(new StepsCellRenderer()));
+		columnModel.configureColumn(percentOfAvailableSpace(Column.PARAM0, 50)
+				.with(new StepsCellRenderer()));
+		columnModel.configureColumn(fixedTextLength(Column.TO_VAR, 30)
+				.with(new StepsCellRenderer()));
 
-							@Override
-							public Component getTableCellRendererComponent(JTable table, Object obj, boolean var3,
-									boolean var4, int row, int col) {
-								super.getTableCellRendererComponent(table, obj, var3, var4, row, col);
-								final var classifier = steps.getElementAt(row).getClassifier();
-								if (classifier == null) {
-									return this;
-								}
-								setBackground(switch (classifier) {
-									case PREPARATION -> Color.CYAN;
-									case ACTION -> Color.ORANGE;
-									case CHECK -> Color.GREEN;
-								});
-								return this;
-							}
-						}));
-
-		columnModel
-				.configureColumn(fixedTextLength(Column.ACTOR, 15).with(new StepsCellRenderer()));
-		columnModel.configureColumn(
-				percentOfAvailableSpace(Column.SELECTOR, 50).with(new StepsCellRenderer()));
-		columnModel.configureColumn(
-				percentOfAvailableSpace(Column.PARAM0, 50).with(new StepsCellRenderer()));
-		columnModel
-				.configureColumn(fixedTextLength(Column.TO_VAR, 30).with(new StepsCellRenderer()));
-
+		stepsJTable.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				final var rowIndex = stepsJTable.rowAtPoint(e.getPoint());
+				final var columnIndex = stepsJTable.columnAtPoint(e.getPoint());
+				if (stepsJTable.getColumnModel().getColumn(columnIndex).getIdentifier() == Column.BREAKPOINT.name()) {
+					final var editedStatus = (StepStatus)stepsJTable.getValueAt(rowIndex, columnIndex);
+					editedStatus.setBreakPoint(!editedStatus.isBreakPoint());
+					stepsTableModel.fireTableCellUpdated(rowIndex, columnIndex);
+				}
+			}
+		});
+		
 		SwingExt.configureTableHeaders(stepsJTable);
 		
 		// Refresh table when step is updated

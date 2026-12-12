@@ -1,5 +1,6 @@
 import TestCaseHelper from '../helpers/TestCaseHelper';
 import { TestDictionary, TestCase, StepStatus, TestStep } from '../webapis/Types';
+import { TagComponent } from './TagComponent'
 import './TestCaseTable.css';
 
 interface ITestCaseProps {
@@ -20,11 +21,12 @@ const createTestCaseStep = (dictionary: TestDictionary, step: TestStep, stepStat
 		parameter = step.parametersValue[0];
 	}
 
-	const stepClass = (stepStatus?.state as string) || "";
+	const stepClass = (stepStatus?.state as string);
 	return (
 		<tbody key={"tcStep" + step.ordinal}>
 			<tr>
-				<td rowSpan={2} className={stepClass}>{step.ordinal}</td>
+				<td rowSpan={2}>{step.ordinal}</td>
+				<td rowSpan={2}>{ stepClass ? TagComponent({ tagClass: stepClass }) : '' }</td>
 				<td className="human-readable" colSpan={5}>{step.humanReadable ?? '---'}</td>
 			</tr>
 			<tr>
@@ -45,7 +47,7 @@ const createTestCaseSteps = (stepStatuses: Map<number, StepStatus>, dictionary?:
 	rows.push(
 		<thead key="tcHead">
 			<tr>
-				<th>Ordinal</th><th>Actor</th><th>Action</th><th>Selector</th><th>Parameter</th>
+				<th/><th/><th>Actor</th><th>Action</th><th>Selector</th><th>Parameter</th>
 			</tr>
 		</thead>);
 

@@ -30,7 +30,7 @@ public class StepsTableModel extends ListModelTableModel<TestStep, StepsTableMod
 	private HumanReadableVisitor humanReadableVisitor;
 
 	public enum Column {
-		BREAKPOINT, ORDINAL, ACTOR, ACTION, SELECTOR, PARAM0, TO_VAR
+		ORDINAL, BREAKPOINT, ACTOR, ACTION, SELECTOR, PARAM0, TO_VAR
 	}
 
 	public StepsTableModel(final ObjectProperty<TestCase> testCaseProperty, final ListModel<TestStep> steps,
@@ -82,9 +82,9 @@ public class StepsTableModel extends ListModelTableModel<TestStep, StepsTableMod
 		final var parameterDef = parameterValue.getParameterValueFactory();
 
 		return switch (parameterDef.getNature()) {
-		case REFERENCE, TEST_API -> toString(tc, parameterDef);
-		case SIMPLE_TYPE -> Objects.requireNonNullElse(parameterValue.getSimpleValue(), "");
-		default -> "N/A";
+			case REFERENCE, TEST_API -> toString(tc, parameterDef);
+			case SIMPLE_TYPE -> Objects.requireNonNullElse(parameterValue.getSimpleValue(), "");
+			default -> "N/A";
 		};
 	}
 
@@ -94,7 +94,7 @@ public class StepsTableModel extends ListModelTableModel<TestStep, StepsTableMod
 
 	@Override
 	public boolean isCellEditable(final int rowIndex, final int columnIndex) {
-		return columnOf(columnIndex) == Column.BREAKPOINT;
+		return false;
 	}
 
 	@Override

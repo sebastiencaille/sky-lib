@@ -25,12 +25,12 @@ jobs:
 
     steps:
     - name: Setup Node
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
         node-version: 24
                 
     - name: Setup Maven and java
-      uses: s4u/setup-maven-action@v1.20.0
+      uses: s4u/setup-maven-action@v1.22.0
       with:
         java-version: 26
         maven-version: 3.10.3

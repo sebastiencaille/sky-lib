@@ -30,7 +30,6 @@ module testcase.writer.webapp.api.v0_.backend {
 	requires spring.webmvc;
 	requires spring.tx;
 
-    requires com.fasterxml.jackson.databind;
 	requires com.google.common;
 	requires org.openapitools.jackson.nullable;
 

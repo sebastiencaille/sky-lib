@@ -10,8 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.NativeWebRequest;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 
 import ch.scaille.tcwriter.generated.api.controllers.v0.TestcaseApiController;
 import ch.scaille.tcwriter.generated.api.model.v0.ExportType;
@@ -95,16 +94,11 @@ public class TestCaseController extends TestcaseApiController {
 	}
 
 	private ResponseEntity<String> exportHumanReadable(ch.scaille.tcwriter.model.testcase.TestCase tc) {
-		try {
-			final var headers = new org.springframework.http.HttpHeaders();
-			headers.setContentType(MediaType.APPLICATION_JSON);
-			return new ResponseEntity<>(
-					new ObjectMapper().writeValueAsString(testCaseFacade.computeHumanReadableTexts(tc, tc.getSteps())),
-					headers, HttpStatus.OK);
-		} catch (JsonProcessingException e) {
-			throw new WebRTException(e);
-		}
-
+		final var headers = new org.springframework.http.HttpHeaders();
+		headers.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(
+				new ObjectMapper().writeValueAsString(testCaseFacade.computeHumanReadableTexts(tc, tc.getSteps())),
+				headers, HttpStatus.OK);
 	}
 
 	private ResponseEntity<String> exportJava(ch.scaille.tcwriter.model.testcase.TestCase tc) {

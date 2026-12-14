@@ -16,7 +16,6 @@ import ch.scaille.tcwriter.generated.api.controllers.v0.TestcaseApiController;
 import ch.scaille.tcwriter.generated.api.model.v0.ExportType;
 import ch.scaille.tcwriter.generated.api.model.v0.Metadata;
 import ch.scaille.tcwriter.generated.api.model.v0.TestCase;
-import ch.scaille.tcwriter.server.exceptions.WebRTException;
 import ch.scaille.tcwriter.server.facade.TestCaseFacade;
 import ch.scaille.tcwriter.server.facade.WebConstants;
 import ch.scaille.tcwriter.server.facade.WebFeedbackFacade;

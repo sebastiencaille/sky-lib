@@ -9,11 +9,13 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 
+import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 
 import ch.scaille.gui.swing.TagComponent;
 import ch.scaille.tcwriter.model.testexec.StepStatus;
 
+@Getter
 public class StepStatusRenderer extends DefaultTableCellRenderer {
 
 	@Serial
@@ -23,11 +25,7 @@ public class StepStatusRenderer extends DefaultTableCellRenderer {
 	public StepStatusRenderer() {
 	}
 
-	public JPanel getRenderer() {
-		return renderer;
-	}
-	
-	@Override
+    @Override
 	public Component getTableCellRendererComponent(final JTable table, @Nullable final Object value, final boolean isSelected,
 	                                               final boolean hasFocus, final int row, final int column) {
 		renderer.removeAll();

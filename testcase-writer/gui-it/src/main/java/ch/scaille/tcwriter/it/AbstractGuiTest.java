@@ -9,7 +9,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.Duration;
-
+import java.util.Objects;
 import javax.swing.SwingUtilities;
 
 import org.jspecify.annotations.Nullable;
@@ -114,7 +114,7 @@ public class AbstractGuiTest {
         }
 
         if (pilot != null) {
-            log.info(() -> pilot.getActionReport().getFormattedReport());
+            log.info(() -> Objects.requireNonNull(pilot).getActionReport().getFormattedReport());
             pilot.close();
         }
     }

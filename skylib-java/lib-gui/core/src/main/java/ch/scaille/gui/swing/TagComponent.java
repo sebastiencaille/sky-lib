@@ -1,5 +1,7 @@
 package ch.scaille.gui.swing;
 
+import lombok.Getter;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -15,6 +17,7 @@ import javax.swing.JComponent;
 /**
  * Widget Swing : rectangle aux angles arrondis avec un texte centré.
  */
+@Getter
 public class TagComponent extends JComponent {
  
     private int cornerRadius;
@@ -66,30 +69,22 @@ public class TagComponent extends JComponent {
         }
         g2.dispose();
     }
- 
-    public int getCornerRadius() { return cornerRadius; }
- 
+
     public void setCornerRadius(int cornerRadius) {
         this.cornerRadius = cornerRadius;
         repaint();
     }
- 
-    public Color getBorderColor() { return borderColor; }
- 
+
     public void setBorderColor(Color borderColor) {
         this.borderColor = borderColor;
         repaint();
     }
- 
-    public float getBorderWidth() { return borderWidth; }
- 
+
     public void setBorderWidth(float borderWidth) {
         this.borderWidth = borderWidth;
         repaint();
     }
- 
-    public String getText() { return text; }
- 
+
     public void setText(String text) {
         this.text = text;
         repaint();

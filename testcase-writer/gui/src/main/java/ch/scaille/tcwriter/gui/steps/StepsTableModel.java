@@ -93,11 +93,6 @@ public class StepsTableModel extends ListModelTableModel<TestStep, StepsTableMod
 	}
 
 	@Override
-	public boolean isCellEditable(final int rowIndex, final int columnIndex) {
-		return false;
-	}
-
-	@Override
 	public String getColumnName(final int column) {
 		return Column.values()[column].name();
 	}

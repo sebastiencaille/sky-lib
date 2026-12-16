@@ -15,9 +15,7 @@ public class StorageRTException extends RuntimeException {
 	}
 
 	public static void uncheck(String operation, RunnableWithException<StorageException> runnable) {
-		LambdaExt.uncheck(runnable, e -> {
-			throw new StorageRTException(operation + " failed", e);
-		});
+		LambdaExt.uncheckR(runnable, e -> { throw new StorageRTException(operation + " failed", e); });
 	}
 	
 	public static <T> T uncheck(String operation, SupplierWithException<T, StorageException> supplier) {

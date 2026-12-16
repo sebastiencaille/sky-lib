@@ -1,7 +1,7 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.javatc.core {
+module ch.scaille.testcase.writer.javatc.core {
 
 	exports ch.scaille.tcwriter.persistence.testexec;
     exports ch.scaille.tcwriter.javatc.testexec;
@@ -11,19 +11,18 @@ module testcase.writer.javatc.core {
 
     opens aop.templates;
     
-    requires transitive testcase.writer.api;
-    requires transitive testcase.writer.model;
-    requires transitive testcase.writer.core;
-    requires transitive testcase.writer.javatc.recorder;
+    requires transitive ch.scaille.testcase.writer.api;
+    requires transitive ch.scaille.testcase.writer.model;
+    requires transitive ch.scaille.testcase.writer.core;
+    requires transitive ch.scaille.testcase.writer.javatc.recorder;
 
-    requires transitive lib.generator.utils;
+    requires transitive ch.scaille.lib.generator.utils;
 
 	requires org.aspectj.weaver;
 
-    requires lib.annotations;
-    requires lib.utils;
+    requires ch.scaille.lib.annotations;
+    requires ch.scaille.lib.utils;
     
     requires com.google.common;
-	requires jcommander;
 
 }

@@ -1,28 +1,32 @@
 package ch.scaille.tcwriter.gui;
 
+import static java.util.List.of;
+
+import ch.scaille.util.helpers.ArgsParser;
 import javax.swing.SwingUtilities;
 
 import ch.scaille.tcwriter.persistence.testexec.JunitTestExecConfig;
-import com.beust.jcommander.JCommander;
-import com.beust.jcommander.Parameter;
 
 import ch.scaille.tcwriter.gui.frame.TCWriterController;
 import ch.scaille.tcwriter.javatc.testexec.JUnitTestExecutor;
 import ch.scaille.tcwriter.model.config.TCConfig;
 import ch.scaille.tcwriter.persistence.factory.DaoFactory;
 import ch.scaille.util.helpers.JavaExt;
+import lombok.Builder;
 
 public class TCEditor {
 
+    @Builder
 	public static class Args {
-		@Parameter(names = { "-c" }, description = "Name of configuration")
-		public String configuration = TCConfig.DEFAULT;
-
+		public String configuration;
 	}
 
 	static void main(final String[] args) {
-		final var mainArgs = new Args();
-		JCommander.newBuilder().addObject(mainArgs).build().parse(args);
+		final var mainArgs = ArgsParser.forBuilder(Args::builder)
+                .optionalArgument(of("-c", "--config"), "Name of configuration", 
+                        () -> TCConfig.DEFAULT, Args.ArgsBuilder::configuration)
+                .parse(args)
+                .build();
 
 		final var daoConfig = DaoFactory.withFolder(DaoFactory.homeFolder());
 		final var configLoader = daoConfig.configDao().setConfiguration(mainArgs.configuration);

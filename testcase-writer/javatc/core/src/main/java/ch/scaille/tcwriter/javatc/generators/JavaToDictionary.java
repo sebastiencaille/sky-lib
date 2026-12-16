@@ -1,11 +1,9 @@
 package ch.scaille.tcwriter.javatc.generators;
 
 import static ch.scaille.tcwriter.persistence.factory.DaoFactory.homeFolder;
+import static java.util.List.of;
 
 import java.util.stream.Collector;
-
-import com.beust.jcommander.JCommander;
-import com.beust.jcommander.Parameter;
 
 import ch.scaille.generators.util.AbstractGenerator;
 import ch.scaille.tcwriter.annotations.TCActors;
@@ -13,21 +11,21 @@ import ch.scaille.tcwriter.annotations.TCRole;
 import ch.scaille.tcwriter.javatc.visitors.ClassToDictionaryVisitor;
 import ch.scaille.tcwriter.model.dictionary.TestDictionary;
 import ch.scaille.tcwriter.persistence.factory.DaoFactory;
+import ch.scaille.util.helpers.ArgsParser;
 import ch.scaille.util.helpers.ClassFinder;
+import lombok.Builder;
 
 public class JavaToDictionary extends AbstractGenerator<TestDictionary> {
 
 	private final String classifier;
 
+    @Builder
 	public static class Args {
-		@Parameter(names = { "-c" }, description = "Name of configuration")
-		public String configuration = "default";
+		public String configuration;
 
-		@Parameter(names = { "-s" }, required = true, description = "Source package")
-		public String sourcePackage = "";
+		public String sourcePackage;
 
-		@Parameter(names = { "-s" }, required = true, description = "Name of dictionary")
-		public String classifier = "";
+		public String classifier;
 }
 
 	public static Collector<Class<?>, ?, TestDictionary> toDictionary(String classifier) {
@@ -50,9 +48,13 @@ public class JavaToDictionary extends AbstractGenerator<TestDictionary> {
 	}
 
 	static void main(final String[] args) {
-		final var mainArgs = new Args();
-		JCommander.newBuilder().addObject(mainArgs).build().parse(args);
-		
+		final var mainArgs = ArgsParser.forBuilder(Args::builder)
+                .optionalArgument(of("-c", "--configName"), "Name of configuration", () -> "default", Args.ArgsBuilder::configuration)
+                .requiredArgument(of("-sp", "--sourcePackage"), "Source package", Args.ArgsBuilder::sourcePackage)
+                .requiredArgument(of("-d", "--dictionaryName"), "Name of dictionary", Args.ArgsBuilder::classifier)
+                .parse(args)
+                .build();
+                
 		final var daoFactory = DaoFactory.withFolder(homeFolder());
 		daoFactory.configDao().setConfiguration(mainArgs.configuration);
 		

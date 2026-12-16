@@ -115,13 +115,6 @@ public class SeleniumPilot extends ch.scaille.testing.testpilot.GuiPilot {
 		return new AlertPilot(this);
 	}
 
-	/**
-	 * Creates a page (method/constructor that takes a SeleniumPilot as a parameter)
-	 */
-	public <C extends PagePilot> C page(Function<SeleniumPilot, C> factory) {
-		return factory.apply(this);
-	}
-
 	@Override
 	protected ModalDialogDetector.Builder createDefaultModalDialogDetector() {
 		final var testThread = Thread.currentThread();

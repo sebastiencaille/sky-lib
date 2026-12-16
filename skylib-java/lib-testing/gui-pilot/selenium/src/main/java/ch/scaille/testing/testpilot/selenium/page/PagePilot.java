@@ -1,37 +1,59 @@
-package ch.scaille.testing.testpilot.selenium;
+package ch.scaille.testing.testpilot.selenium.page;
 
-import java.util.Optional;
-import java.util.function.Supplier;
-
+import ch.scaille.testing.testpilot.ComponentProxy;
+import ch.scaille.testing.testpilot.selenium.SeleniumAssertionBuilder;
+import ch.scaille.testing.testpilot.selenium.SeleniumPilot;
+import ch.scaille.testing.testpilot.selenium.WebElementPilot;
 import lombok.Getter;
 import org.jspecify.annotations.Nullable;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 
+import java.util.Optional;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
 /**
- * Allows to pilot application using selenium's page concept
+ * Allows to pilot application using an interface that provides WebElements.
+ * <br>
+ * Examples, for PageComponents page with <code>@Find(@FindBy(id = "myComponent")) WebElement myComponent()</code>:
+ * <ul>
+ *     <li><code>on(find(page::myComponents)). ...</code></li>
+ *     <li><code>get(page::myComponents).click() ...</code></li>
+ * </ul>
+ *
+ * @param <T> the type of the Page Components interfaces
  */
 
-public class PagePilot {
+public class PagePilot<T> {
 
 	@Getter
     protected final SeleniumPilot pilot;
-
-	private boolean invalid = true;
-
-	public PagePilot(SeleniumPilot pilot) {
-		this.pilot = pilot;
-	}
 
 	public WebDriver getDriver() {
 		return pilot.getDriver();
 	}
 
-    public SeleniumAssertionBuilder on(Supplier<@Nullable WebElement> element) {
-		return new SeleniumAssertionBuilder(pilotOf(element));
+	protected final T page;
+
+	public PagePilot(SeleniumPilot pilot, Class<T> componentProvider) {
+		this.pilot = pilot;
+		this.page = ComponentProxy.forPage(componentProvider, Find.class,
+				(ann, name, _, _) -> getDriver().findElement(new ObjectAnnotations(name, ann.value(), ann.all(), ann.bys()).buildBy()));
+	}
+
+	public Supplier<WebElement> find(Function<T, WebElement> extractor) {
+		return () -> extractor.apply(page);
+	}
+
+	public WebElement get(Function<T, WebElement> extractor) {
+		return extractor.apply(page);
+	}
+
+	public SeleniumAssertionBuilder on(Supplier<@Nullable WebElement> element) {
+		return new SeleniumAssertionBuilder(pilotOf(_ -> element.get()));
 	}
 
 	public SeleniumAssertionBuilder on(By by) {
@@ -41,23 +63,16 @@ public class PagePilot {
 	/**
 	 * Creates a pilot to interact with a WebElement
 	 */
-	protected WebElementPilot pilotOf(Supplier<@Nullable WebElement> element) {
+	protected WebElementPilot pilotOf(Supplier<WebElement> element) {
 		return new WebElementPilot(pilot) {
 			@Override
 			protected Optional<WebElement> loadGuiComponent() {
-				reloadPage();
 				return Optional.ofNullable(element.get());
 			}
 
 			@Override
 			protected Optional<String> getDescription() {
 				return super.getDescription().or(() -> Optional.ofNullable(element.get()).map(Object::toString));
-			}
-			
-			@Override
-			protected void invalidateCache() {
-				super.invalidateCache();
-				invalid = true;
 			}
 
 			@Override
@@ -86,25 +101,12 @@ public class PagePilot {
 			protected Optional<String> getDescription() {
 				return super.getDescription().or(() -> Optional.of(conditions.toString()));
 			}
-			
-			@Override
-			protected void invalidateCache() {
-				super.invalidateCache();
-				invalid = true;
-			}
 
 			@Override
 			public String toString() {
 				return "Element of page " + getClass();
 			}
 		};
-	}
-
-	private void reloadPage() {
-		if (invalid) {
-			PageFactory.initElements(pilot.getDriver(), this);
-			invalid = false;
-		}
 	}
 
 }

@@ -1,12 +1,13 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module lib.testing.gui.pilot.swing {
+module ch.scaille.lib.testing.gui.pilot.swing {
 	
 	exports ch.scaille.testing.testpilot.swing;
-	
-    requires lib.utils;
-    requires transitive lib.gui.pilot.core;
+    exports ch.scaille.testing.testpilot.swing.page;
+
+    requires ch.scaille.lib.utils;
+    requires transitive ch.scaille.lib.gui.pilot.core;
     requires transitive java.desktop;
-    requires org.assertj.core;
+    requires transitive org.assertj.core;
 }

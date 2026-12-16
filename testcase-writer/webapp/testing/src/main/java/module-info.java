@@ -1,7 +1,7 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.webapp.tests {
+module ch.scaille.testcase.writer.webapp.tests {
 	
 	exports ch.scaille.tcwriter.it;
 	exports ch.scaille.tcwriter.it.testcontainer;
@@ -9,9 +9,10 @@ module testcase.writer.webapp.tests {
 	requires spring.context;
 	requires spring.beans;
 
-	requires lib.testing.gui.pilot.selenium;
-	requires lib.utils;
+	requires ch.scaille.lib.testing.gui.pilot.selenium;
+	requires ch.scaille.lib.utils;
 	requires testcontainers;
 	requires com.github.dockerjava.api;
+	requires jdk.compiler;
 
 }

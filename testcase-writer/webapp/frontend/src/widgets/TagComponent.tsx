@@ -30,7 +30,7 @@ export function TagComponent({
   radius = 5,
   borderColor = '#1a237e',
   fill = undefined,
-  borderWidth = 1,
+  borderWidth = 0,
   children,
 }: TagComponentProps) {
   return (

@@ -23,11 +23,11 @@ public interface DefaultMappers {
     }
 
     @Nullable
-    default <T> JsonNullable<T> fromOptionalToJSsnNullable(Optional<T> value) {
+    default JsonNullable<String> fromOptionalToJSsnNullable(Optional<String> value) {
         return value.map(JsonNullable::of).orElse(JsonNullable.undefined());
     }
 
-    default <T> Optional<T> fromJsonNullableToOptional(JsonNullable<T> value) {
+    default Optional<String> fromJsonNullableToOptional(JsonNullable<String> value) {
         return value.map(Optional::ofNullable).orElse(Optional.empty());
     }
 
@@ -36,7 +36,7 @@ public interface DefaultMappers {
     	return new ArrayList<>(set);
     }
 
-    default <T> Set<T> listtToSet(List<T> set)  {
+    default <T> Set<T> listToSet(List<T> set)  {
     	return new HashSet<>(set);
     }
 

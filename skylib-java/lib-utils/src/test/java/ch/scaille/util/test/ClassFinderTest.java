@@ -1,4 +1,4 @@
-package ch.scaille.util;
+package ch.scaille.util.test;
 
 import java.io.IOException;
 import java.net.URI;

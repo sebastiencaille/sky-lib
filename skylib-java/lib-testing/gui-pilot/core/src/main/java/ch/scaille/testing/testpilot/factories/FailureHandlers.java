@@ -1,8 +1,7 @@
 package ch.scaille.testing.testpilot.factories;
 
-import static ch.scaille.util.helpers.LambdaExt.doNothing;
-
 import ch.scaille.testing.testpilot.PollingResult;
+import ch.scaille.util.helpers.LambdaExt;
 import org.jspecify.annotations.Nullable;
 
 public interface FailureHandlers {
@@ -62,6 +61,6 @@ public interface FailureHandlers {
 	 * Do nothing on error
 	 */
 	static <C, V> FailureHandler<C, V> ignoreFailure() {
-		return _ -> doNothing();
+		return LambdaExt::emptyC;
 	}
 }

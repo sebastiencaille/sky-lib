@@ -3,7 +3,7 @@ import org.jspecify.annotations.NullMarked;
 import ch.scaille.tcwriter.server.config.JsonNullableModule;
 
 @NullMarked 
-module testcase.writer.webapp.backend {
+module ch.scaille.testcase.writer.webapp.backend {
 
 	exports ch.scaille.tcwriter.server.config;
 	exports ch.scaille.tcwriter.server.facade;
@@ -22,10 +22,10 @@ module testcase.writer.webapp.backend {
 
 	opens ch.scaille.tcwriter.server.webapi.config to spring.beans, spring.context, spring.core;
 	
-	requires transitive testcase.writer.core;
-	requires transitive testcase.writer.javatc.core;
-	requires transitive lib.utils;
-	requires transitive lib.persistence;
+	requires transitive ch.scaille.testcase.writer.core;
+	requires transitive ch.scaille.testcase.writer.javatc.core;
+	requires transitive ch.scaille.lib.utils;
+	requires transitive ch.scaille.lib.persistence;
 	
 	requires transitive jakarta.persistence;
 	requires transitive jakarta.transaction;

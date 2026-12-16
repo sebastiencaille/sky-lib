@@ -10,17 +10,29 @@ import ch.scaille.tcwriter.services.generators.visitors.HumanReadableVisitor;
 
 class HumanReadableVisitorTest {
 
-	/**
-	 * Content of //...// is showing only if the %s is not empty.
-	 */
 	@Test
-	void testBlockFormatting() {
+	void testBlockFormattingSimple() {
 		assertEquals("Hello world", HumanReadableVisitor.format("Hello %s", List.of("world")));
-		assertEquals("Hello world", HumanReadableVisitor.format("Hello// %srld//", List.of("wo")));
-		assertEquals("Hello", HumanReadableVisitor.format("Hello// %srld//", List.of("")));
-		assertEquals("Hello// rld//", HumanReadableVisitor.format("Hello/\\/ %srld/\\/", List.of("")));
-		assertEquals("Hello //world", HumanReadableVisitor.format("Hello %s", List.of("//world")));
-
 	}
-
+	@Test
+	void testBlockFormattingOptional() {
+		assertEquals("Hello world", HumanReadableVisitor.format("Hello[ %srld]", List.of("wo")));
+	}
+	@Test
+	void testBlockFormattingOptionalEmpty() {
+		assertEquals("Hello", HumanReadableVisitor.format("Hello[ %srld]", List.of("")));
+	}
+	@Test
+	void testBlockFormattingOptionalDefault() {
+		assertEquals("Hello world", HumanReadableVisitor.format("Hello [%srld|world]", List.of("")));
+	}
+	@Test
+	void testBlockFormattingEscape() {
+		assertEquals("Hello[ rld]", HumanReadableVisitor.format("Hello\\[ %srld\\]", List.of("")));
+	}
+	@Test
+	void testBlockFormattingOptionalEscape() {
+		assertEquals("Hello [world", HumanReadableVisitor.format("Hello %s", List.of("[world")));
+	}
 }
+

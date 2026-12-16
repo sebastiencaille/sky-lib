@@ -1,7 +1,7 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.core {
+module ch.scaille.testcase.writer.core {
     exports ch.scaille.tcwriter.model.config;
     exports ch.scaille.tcwriter.persistence;
     exports ch.scaille.tcwriter.persistence.factory;
@@ -10,11 +10,11 @@ module testcase.writer.core {
     exports ch.scaille.tcwriter.services.generators.visitors;
     exports ch.scaille.tcwriter.services.testexec;
     
-    requires transitive testcase.writer.model;
-    requires transitive lib.persistence;
-    requires transitive lib.javabeans;
-    requires transitive lib.annotations;
-    requires transitive lib.generator.utils;
+    requires transitive ch.scaille.testcase.writer.model;
+    requires transitive ch.scaille.lib.persistence;
+    requires transitive ch.scaille.lib.javabeans;
+    requires transitive ch.scaille.lib.annotations;
+    requires transitive ch.scaille.lib.generator.utils;
 	requires transitive tools.jackson.databind;
     
     requires com.fasterxml.jackson.annotation;

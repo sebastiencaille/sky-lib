@@ -1,7 +1,7 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.webapp.api.v0_.backend {
+module ch.scaille.testcase.writer.webapp.api.v0_.backend {
 	
 	exports ch.scaille.tcwriter.server.webapi.v0.autoconfigure to spring.beans, spring.context, spring.core;
 	exports ch.scaille.tcwriter.server.webapi.v0.controllers to spring.web;
@@ -14,9 +14,9 @@ module testcase.writer.webapp.api.v0_.backend {
 	
 	opens ch.scaille.tcwriter.generated.api.model.v0 to tools.jackson.databind, org.hibernate.validator;
 
-	requires transitive testcase.writer.webapp.backend;
+	requires transitive ch.scaille.testcase.writer.webapp.backend;
 	
-	requires transitive testcase.writer.webapp.api.validators;
+	requires transitive ch.scaille.testcase.writer.webapp.api.validators;
 
     requires jakarta.validation;
     requires java.compiler;

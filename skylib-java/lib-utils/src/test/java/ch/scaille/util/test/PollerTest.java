@@ -1,4 +1,4 @@
-package ch.scaille.util;
+package ch.scaille.util.test;
 
 import java.time.Duration;
 import java.util.ArrayList;

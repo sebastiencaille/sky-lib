@@ -57,7 +57,7 @@ class SeleniumExampleTest extends AbstractSeleniumUndertowTest {
 		final var safePilot = Objects.requireNonNull(pilot, "pilot was not set");
 		safePilot.getDriver().get(localUrl.resolve("/example1.html").toString());
 
-		final var mainPage = safePilot.page(ExamplePage::new);
+		final var mainPage = new ExamplePage(safePilot);
 
 		mainPage.executeEnable();
 

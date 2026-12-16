@@ -1,12 +1,12 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.javatc.client {
+module ch.scaille.testcase.writer.javatc.client {
 
 	exports ch.scaille.tcwriter.javatc.testexec.client;
 	
-    requires transitive testcase.writer.api;
-	requires transitive testcase.writer.model;
+    requires transitive ch.scaille.testcase.writer.api;
+	requires transitive ch.scaille.testcase.writer.model;
     
 	requires transitive org.junit.jupiter.api;
 

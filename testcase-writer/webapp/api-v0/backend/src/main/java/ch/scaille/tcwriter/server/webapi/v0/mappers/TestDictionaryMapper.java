@@ -16,8 +16,9 @@ import ch.scaille.tcwriter.generated.api.model.v0.TestDictionary;
 import ch.scaille.tcwriter.generated.api.model.v0.TestObjectDescription;
 import ch.scaille.tcwriter.generated.api.model.v0.TestParameterFactory;
 import ch.scaille.tcwriter.generated.api.model.v0.TestRole;
+import ch.scaille.tcwriter.server.mappers.DefaultMappers;
 
-@Mapper(unmappedTargetPolicy = ReportingPolicy.ERROR)
+@Mapper(unmappedTargetPolicy = ReportingPolicy.ERROR, uses = DefaultMappers.class)
 public interface TestDictionaryMapper extends MetadataMapper {
 
 	TestDictionaryMapper MAPPER = Mappers.getMapper(TestDictionaryMapper.class);

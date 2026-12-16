@@ -7,6 +7,9 @@ import static ch.scaille.tcwriter.it.api.StepSelector.currentStep;
 
 import javax.swing.JTable;
 
+import ch.scaille.testing.testpilot.factories.PollingResults;
+import ch.scaille.testing.testpilot.factories.Reporting;
+import ch.scaille.testing.testpilot.swing.page.PagePilot;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Assertions;
 
@@ -21,32 +24,30 @@ import ch.scaille.tcwriter.it.api.TestSessionRole;
 import ch.scaille.tcwriter.it.api.TestWriterRole;
 import ch.scaille.testing.testpilot.PolledComponent;
 import ch.scaille.testing.testpilot.PollingResult;
-import ch.scaille.testing.testpilot.factories.PollingResults;
-import ch.scaille.testing.testpilot.factories.Reporting;
 
 public class LocalTCWriterRole implements TestSessionRole, TestWriterRole {
 
-	private final TCWriterPage tcWriterPage;
+	private final TCWriterPageComponents tcWriterPageComponents;
 	private final TCGuiPilot guiPilot;
 
 	public LocalTCWriterRole(final TCGuiPilot guiPilot) {
 		this.guiPilot = guiPilot;
-		this.tcWriterPage = guiPilot.page(TCWriterPage::new);
+		this.tcWriterPageComponents = PagePilot.of(guiPilot, TCWriterPageComponents.class);
 	}
 
 
 	@Override
 	public void doSelectStep(final StepSelector selector) {
-		selector.accept(tcWriterPage);
+		selector.accept(tcWriterPageComponents);
 	}
 
 	@Override
 	public void doEditStep(final StepSelector selector, final StepEdition edition) {
-		selector.accept(tcWriterPage);
-		tcWriterPage.actors.failUnless().select(edition.getActor());
-		tcWriterPage.actions.failUnless().select(edition.getAction());
-		tcWriterPage.selectors.failUnless().select(edition.getSelector());
-		tcWriterPage.parameters0.failUnless().select(edition.getParameter());
+		selector.accept(tcWriterPageComponents);
+		tcWriterPageComponents.actors().failUnless().select(edition.getActor());
+		tcWriterPageComponents.actions().failUnless().select(edition.getAction());
+		tcWriterPageComponents.selectors().failUnless().select(edition.getSelector());
+		tcWriterPageComponents.parameters0().failUnless().select(edition.getParameter());
 	}
 
 	@Override
@@ -56,16 +57,16 @@ public class LocalTCWriterRole implements TestSessionRole, TestWriterRole {
 	}
 
 	private void applyStepEdition() {
-		tcWriterPage.applyStep.failUnless().click();
+		tcWriterPageComponents.applyStep().failUnless().click();
 	}
 
 	@Override
 	public void doAssertStepContent(final StepSelector selector, final StepEdition edition) {
-		selector.accept(tcWriterPage);
-		tcWriterPage.actors.failUnless().assertSelected(edition.getActor());
-		tcWriterPage.actions.failUnless().assertSelected(edition.getAction());
-		tcWriterPage.selectors.failUnless().assertSelected(edition.getSelector());
-		tcWriterPage.parameters0.failUnless().assertSelected(edition.getParameter());
+		selector.accept(tcWriterPageComponents);
+		tcWriterPageComponents.actors().failUnless().assertSelected(edition.getActor());
+		tcWriterPageComponents.actions().failUnless().assertSelected(edition.getAction());
+		tcWriterPageComponents.selectors().failUnless().assertSelected(edition.getSelector());
+		tcWriterPageComponents.parameters0().failUnless().assertSelected(edition.getParameter());
 	}
 
 	/**
@@ -73,10 +74,10 @@ public class LocalTCWriterRole implements TestSessionRole, TestWriterRole {
 	 */
 	@Override
 	public void doAssertHumanReadable(final StepSelector selector, final String humanReadable) {
-		selector.accept(tcWriterPage);
+		selector.accept(tcWriterPageComponents);
 
-		tcWriterPage.stepsTable
-				.failWith("checking human readable text: " + humanReadable)
+		tcWriterPageComponents.stepsTable
+				().failWith("checking human readable text: " + humanReadable)
 				.unless()
 				.asserted(component -> {
 					final var value = ((StepsTableModel) component.getModel())
@@ -87,7 +88,7 @@ public class LocalTCWriterRole implements TestSessionRole, TestWriterRole {
 
 	@Override
 	public void doUpdateParameter(final ParameterSelector selector, final ParameterValue value) {
-		selector.apply(tcWriterPage)
+		selector.apply(tcWriterPageComponents)
 				.failWith(Reporting.settingValue("parameter", value.toString()))
 				.unless()
 				.appliedCtxt(context -> updateParameterValues(context, value));
@@ -130,7 +131,7 @@ public class LocalTCWriterRole implements TestSessionRole, TestWriterRole {
 
 	@Override
 	public void doManageTest(final MainFrameAction action) {
-		action.execute(tcWriterPage, guiPilot);
+		action.execute(tcWriterPageComponents, guiPilot);
 	}
 
 	private static void updateValue(final JTable valueTable, @Nullable final String keyValueStr) {

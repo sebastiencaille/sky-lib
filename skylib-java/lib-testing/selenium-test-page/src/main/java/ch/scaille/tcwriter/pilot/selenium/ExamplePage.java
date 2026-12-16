@@ -10,6 +10,7 @@ import java.time.Duration;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import ch.scaille.testing.testpilot.selenium.page.PagePilot;
 import org.junit.jupiter.api.Assertions;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -17,13 +18,12 @@ import org.openqa.selenium.WebElement;
 import ch.scaille.testing.testpilot.ActionDelay;
 import ch.scaille.testing.testpilot.ModalDialogDetector;
 import ch.scaille.testing.testpilot.factories.Pollings;
-import ch.scaille.testing.testpilot.selenium.PagePilot;
 import ch.scaille.testing.testpilot.selenium.SeleniumPilot;
 import ch.scaille.testing.testpilot.selenium.SeleniumAssertionBuilder;
 import org.openqa.selenium.remote.DomMutation;
 
 
-public class ExamplePage extends PagePilot {
+public class ExamplePage extends PagePilot<ExamplePageElements> {
 
     private static final By ENABLE_TEST = By.id("EnableTest");
 
@@ -33,10 +33,8 @@ public class ExamplePage extends PagePilot {
 
     private static final By NOT_EXISTING = By.id("NotExisting");
 
-    private static final By TEXT_XPATH = By.xpath("//div[@id='TextChange']");
-
     public ExamplePage(SeleniumPilot pilot) {
-        super(pilot);
+        super(pilot, ExamplePageElements.class);
     }
 
     public class WaitEnableTestEnabledDelay implements ActionDelay {
@@ -44,8 +42,6 @@ public class ExamplePage extends PagePilot {
         public WaitEnableTestEnabledDelay() {
             // noop
         }
-
-
 
         @Override
         public void assertFinished() {
@@ -113,7 +109,7 @@ public class ExamplePage extends PagePilot {
     }
 
     public void assertElementChange() {
-        var changedElement = on(driver -> driver.findElement(TEXT_XPATH));
+        var changedElement = on(find(ExamplePageElements::textChange));
         try (var _ = changedElement.expectMutations(mutation -> MUTATION_TEXT_CONTENT.equals(mutation.getAttributeName()))) {
             on(elementToBeClickable(ELEMENT_CHANGE_TEST)).assertThat(clicked());
             // Explicitly test using WebElement as source

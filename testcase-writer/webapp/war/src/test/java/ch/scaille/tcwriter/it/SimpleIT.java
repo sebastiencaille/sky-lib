@@ -54,7 +54,7 @@ class SimpleIT {
 	
 	@Test
 	void simpleTest() throws InterruptedException {
-		final var mainPage = pilot.page(MainPage::new);
+		final var mainPage = new MainPage(pilot);
 		
 		mainPage.assertAvailable(MainPage.testDictionary());
 		mainPage.select(MainPage.testDictionary());

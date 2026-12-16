@@ -1,40 +1,20 @@
-package ch.scaille.util.dao.metadata;
+package ch.scaille.util.test.metadata;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import lombok.Getter;
+import ch.scaille.util.dao.metadata.DataObjectMetaData;
+import ch.scaille.util.dao.metadata.NioFieldAttribute;
 import org.junit.jupiter.api.Test;
 
 class MetaDataTest {
 
-	private static class ObjectTest {
-
-		@Getter
-        private int valA;
-		private final int valB = 456;
-		public int valC;
-		@SuppressWarnings("unused")
-		public final int valD = 123;
-
-        @SuppressWarnings("unused")
-		public void setValA(int valA) {
-			this.valA = valA;
-		}
-
-		@SuppressWarnings("unused")
-		public int getValB() {
-			return valB;
-		}
-
-	}
-
 	@Test
 	void testMetaData() {
 
-		final var test = new ObjectTest();
+		final var test = new TestObject();
 
-		final var metaData = new DataObjectMetaData<>(ObjectTest.class);
+		final var metaData = new DataObjectMetaData<>(TestObject.class);
 		final var testMetaData = metaData.createAccessorTo(test);
 
 		final var attr = metaData.getAttributes().stream().map(Object::toString).sorted().toList();

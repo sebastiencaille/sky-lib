@@ -12,6 +12,8 @@ import lombok.Setter;
 import java.util.List;
 import java.util.Objects;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Reference to the value of a test's step
  */
@@ -20,9 +22,10 @@ import java.util.Objects;
 public class TestReference extends TestParameterFactory {
 
     protected TestStep step;
+    @Nullable
     protected String description;
 
-    public TestReference(final TestStep step, final String name, final String description) {
+    public TestReference(final TestStep step, final String name, @Nullable final String description) {
         super(name, name, ParameterNature.REFERENCE, Objects.requireNonNull(step.getAction().getReturnType()));
         this.step = step;
         this.description = description;
@@ -31,12 +34,12 @@ public class TestReference extends TestParameterFactory {
     @Default
     @JsonCreator
     public TestReference(final String id, final String name,
-                         String parameterType, String description) {
+                         String parameterType, @Nullable String description) {
         super(id, name, List.of(), List.of(), ParameterNature.REFERENCE, parameterType);
         this.description = description;
     }
 
-    public TestReference rename(final String newName, final String description) {
+    public TestReference rename(final String newName, @Nullable final String description) {
         super.setName(newName);
         this.description = description;
         return this;

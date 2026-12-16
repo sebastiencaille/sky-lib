@@ -141,7 +141,7 @@ public class JUnitTestExecutor implements ITestExecutor {
 		javaParameters.addAll(toMultipleCommandLine(classPath));
 		javaParameters.add("-cp=" + binaryFolder);
 		javaParameters.add("-cp=" + ClassLoaderHelper.cpToCommandLine(ClassLoaderHelper.cpToURLs(config.getClasspath())));
-		new Thread(() -> LambdaExt.uncheck(() -> {
+		new Thread(() -> LambdaExt.uncheckR(() -> {
 			final var process = exec("Execution", javaParameters.toArray(new String[0]));
             if (process.waitFor() != 0) {
                 throw new IllegalStateException("Compiler failed with status " + process.exitValue());

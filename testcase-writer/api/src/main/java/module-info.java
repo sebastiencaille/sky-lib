@@ -1,7 +1,7 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.api {
+module ch.scaille.testcase.writer.api {
     exports ch.scaille.tcwriter.annotations;
     exports ch.scaille.tcwriter.recorder;
     

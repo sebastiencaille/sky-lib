@@ -10,13 +10,16 @@ import org.mapstruct.ReportingPolicy;
 import org.mapstruct.factory.Mappers;
 
 import ch.scaille.tcwriter.generated.api.model.v0.Metadata;
+import ch.scaille.tcwriter.server.mappers.DefaultMappers;
 
-@Mapper(unmappedTargetPolicy = ReportingPolicy.ERROR)
+@Mapper(unmappedTargetPolicy = ReportingPolicy.ERROR, uses = DefaultMappers.class)
 public interface MetadataMapper {
 
 	MetadataMapper MAPPER = Mappers.getMapper(MetadataMapper.class);
 
 	Metadata convert(ch.scaille.tcwriter.model.Metadata model);
+	
+	ch.scaille.tcwriter.model.Metadata convert(Metadata model);
 
 	@Nullable
 	default LocalDateTime convert(@Nullable OffsetDateTime from) {

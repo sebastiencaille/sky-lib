@@ -1,7 +1,7 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.model {
+module ch.scaille.testcase.writer.model {
 
 	exports ch.scaille.tcwriter.model;
 	exports ch.scaille.tcwriter.model.dictionary;
@@ -10,7 +10,7 @@ module testcase.writer.model {
 	
 	opens ch.scaille.tcwriter.model.testexec to org.junit.platform.commons;
     
-	requires transitive lib.utils;
+	requires transitive ch.scaille.lib.utils;
 	requires transitive com.fasterxml.jackson.annotation;
 
 	requires transitive com.google.common;

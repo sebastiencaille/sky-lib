@@ -21,7 +21,6 @@ import ch.scaille.testing.testpilot.ModalDialogDetector.PollingResult;
 /**
  * Allows piloting a Swing component
  */
-
 public class SwingPilot extends ch.scaille.testing.testpilot.GuiPilot {
 
 	private final WeakHashMap<String, JComponent> cache = new WeakHashMap<>();
@@ -148,12 +147,6 @@ public class SwingPilot extends ch.scaille.testing.testpilot.GuiPilot {
 			}
 		});
 
-	}
-
-	public <C extends PagePilot> C page(Function<SwingPilot, C> pageFactory) {
-		final var page = pageFactory.apply(this);
-		page.initialize();
-		return page;
 	}
 
 	public JButtonAssertionBuilder button(final String name) {

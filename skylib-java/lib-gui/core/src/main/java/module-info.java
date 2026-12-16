@@ -1,7 +1,7 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module lib.gui {
+module ch.scaille.lib.gui {
     exports ch.scaille.gui.tools;
     exports ch.scaille.gui.mvc;
     exports ch.scaille.gui.mvc.factories;
@@ -16,7 +16,7 @@ module lib.gui {
     exports ch.scaille.gui.swing.renderers;
 
     requires transitive java.desktop;
-    requires transitive lib.javabeans;
-    requires transitive lib.utils;
-    requires lib.annotations;
+    requires transitive ch.scaille.lib.javabeans;
+    requires transitive ch.scaille.lib.utils;
+    requires ch.scaille.lib.annotations;
 }

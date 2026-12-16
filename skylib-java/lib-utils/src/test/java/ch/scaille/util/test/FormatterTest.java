@@ -1,4 +1,4 @@
-package ch.scaille.util;
+package ch.scaille.util.test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

@@ -1,21 +1,20 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.gui {
+module ch.scaille.testcase.writer.gui {
 	exports ch.scaille.tcwriter.gui.frame;
 	exports ch.scaille.tcwriter.gui.steps;
 	
 	opens translations;
 	
-    requires transitive testcase.writer.core;
-    requires transitive testcase.writer.javatc.core;
+    requires transitive ch.scaille.testcase.writer.core;
+    requires transitive ch.scaille.testcase.writer.javatc.core;
 
-    requires testcase.writer.api;
+    requires ch.scaille.testcase.writer.api;
 
-    requires lib.gui;
-    requires lib.javabeans;
-    requires lib.utils;
-    requires jcommander;
+    requires ch.scaille.lib.gui;
+    requires ch.scaille.lib.javabeans;
+    requires ch.scaille.lib.utils;
     requires com.google.common;
 
 }

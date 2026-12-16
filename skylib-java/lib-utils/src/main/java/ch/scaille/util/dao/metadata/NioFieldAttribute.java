@@ -22,7 +22,7 @@ public class NioFieldAttribute<T, V> extends FieldAttribute<T, V> {
                 setter = null;
             }
         } catch (NoSuchFieldException | IllegalAccessException e) {
-            throw new IllegalStateException("Cannot find getter/setter", e);
+            throw new IllegalStateException("Cannot find getter/setter for " + name, e);
         }
     }
 

@@ -15,14 +15,10 @@ public interface ContextMapper {
 
     ContextMapper MAPPER = Mappers.getMapper(ContextMapper.class);
 
-    @Mappings(
-            @Mapping(source = "dictionaryName", target = "dictionary")
-    )
+    @Mappings(@Mapping(source = "dictionaryName", target = "dictionary"))
     Context convert(ch.scaille.tcwriter.server.dto.Context model);
 
-    @Mappings(
-            @Mapping(source = "dictionary", target = "dictionaryName")
-    )
+    @Mappings(@Mapping(source = "dictionary", target = "dictionaryName"))
     ch.scaille.tcwriter.server.dto.Context convert(Context model);
 
 }

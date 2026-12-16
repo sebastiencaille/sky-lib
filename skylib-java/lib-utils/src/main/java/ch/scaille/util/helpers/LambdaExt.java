@@ -13,6 +13,7 @@ public class LambdaExt {
 	private LambdaExt() {
 	}
 
+
 	@FunctionalInterface
 	public interface RunnableWithException<E extends Exception> {
 		void execute() throws E;
@@ -62,12 +63,6 @@ public class LambdaExt {
 
 	public static void setDefaultExceptionHandler(Consumer<Exception> anExceptionHandler) {
 		exceptionHandler = anExceptionHandler;
-	}
-
-	public static <T> Consumer<T> emptyConsumer() {
-		return _ -> {
-			// empty
-		};
 	}
 
 	/**
@@ -185,20 +180,23 @@ public class LambdaExt {
 	/**
 	 * Turns a checked exception thrown by an execution into a runtimeException
 	 */
-	public static <E extends Exception> void uncheck(RunnableWithException<E> call) {
+	public static <E extends Exception> void uncheckR(RunnableWithException<E> call) {
 		uncheckedR(call).run();
 	}
 
 	/**
 	 * Turns a checked exception thrown by an execution into a runtimeException
 	 */
-	public static <E extends Exception> void uncheck(RunnableWithException<E> call,
+	public static <E extends Exception> void uncheckR(RunnableWithException<E> call,
 			final Consumer<? super E> exceptionHandler) {
 		uncheckedR(call, exceptionHandler).run();
 	}
 
-	public static void doNothing() {
-		// noop
+	public static <T> void emptyC(T ignored) {
+	}
+
+	public static <T> boolean trueP(T ignored) {
+		return true;
 	}
 
 }

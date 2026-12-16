@@ -1,47 +1,39 @@
 package ch.scaille.generators.util;
 
+import static java.util.List.of;
+
 import java.nio.file.Path;
-import java.util.Objects;
 
+import ch.scaille.util.helpers.ArgsParser;
+import lombok.Builder;
 import org.jspecify.annotations.Nullable;
-
-import com.beust.jcommander.JCommander;
-import com.beust.jcommander.Parameter;
 
 import ch.scaille.util.helpers.JavaExt;
 import lombok.Getter;
 
 
+@Getter
+@Builder
 public class CodeGeneratorParams implements ICodeGeneratorParams {
 
-	@Getter
-    @Parameter(names = { "-cp", "--cpFolder" }, required = true)
-	private String classPathFolder = "required";
+	private String classPathFolder;
 
-	@Parameter(names = { "-t", "--targetFolder" })
+	private String targetFolder;
+
+	private String scanPackage;
+
 	@Nullable
-	private String targetFolder = "src/main/java";
-
-	@Getter
-    @Parameter(names = { "-sp", "--scanPackage" }, required = true)
-	private String scanPackage = "required";
-
-	@Getter
-    @Parameter(names = { "-tp", "--targetPackage" })
-	@Nullable
-	private String targetPackage = null;
-
+	private String targetPackage;
+    
 	public static CodeGeneratorParams parse(final String[] args) {
-		final var params = new CodeGeneratorParams();
-		JCommander.newBuilder().addObject(params).build().parse(args);
-		return params;
+        return ArgsParser.forBuilder(CodeGeneratorParams::builder)
+                .requiredArgument(of("-cp", "--cpFolder"), "ClassPath folder", CodeGeneratorParamsBuilder::classPathFolder)
+                .requiredArgument(of("-sp", "--scanPackage"), "Scanned java package (like, ch.scaille...)", CodeGeneratorParamsBuilder::scanPackage)
+                .optionalArgument(of("-t", "--targetFolder"), "Generated code target folder", () -> "src/main/java", CodeGeneratorParamsBuilder::targetFolder)
+                .optionalArgument(of("-tp", "--option"), "Target java package", null, CodeGeneratorParamsBuilder::targetPackage)
+                .parse(args)
+                .build();
 	}
-
-	@Override
-    public String getTargetFolder() {
-        // by default, store the file in the source folder so changes can be audited
-        return Objects.requireNonNullElse(targetFolder, classPathFolder);
-    }
 
 	public static Path mavenTargetFolderOf(Class<?> clazz) {
 		return JavaExt.locationOf(clazz).resolve("..");

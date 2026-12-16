@@ -3,7 +3,7 @@ import jakarta.validation.valueextraction.ValueExtractor;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module testcase.writer.webapp.api.validators {
+module ch.scaille.testcase.writer.webapp.api.validators {
 	
 	exports ch.scaille.tcwriter.server.validators;
 	

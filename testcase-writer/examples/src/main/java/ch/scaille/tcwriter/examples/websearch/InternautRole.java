@@ -2,8 +2,8 @@ package ch.scaille.tcwriter.examples.websearch;
 
 import ch.scaille.tcwriter.examples.websearch.dto.MatcherDto;
 import ch.scaille.tcwriter.examples.websearch.selectors.EngineSearchSelector;
-import ch.scaille.testing.testpilot.selenium.PagePilot;
 import ch.scaille.testing.testpilot.selenium.SeleniumPilot;
+import ch.scaille.testing.testpilot.selenium.page.PagePilot;
 import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.Assertions;
 
@@ -16,7 +16,6 @@ import java.time.Duration;
 import java.time.temporal.ChronoUnit;
 
 @TCRole(description = "An internaut", humanReadable = "internaut")
-// TODO improve annotation
 @RequiredArgsConstructor
 public class InternautRole extends Assertions {
 
@@ -24,7 +23,7 @@ public class InternautRole extends Assertions {
 
 	@TCApi(description = "Search on internet", humanReadable = "I search %s and click on %s")
 	public void search(EngineSearchSelector engineSearch, MatcherDto matcher) {
-		final var page = new PagePilot(seleniumPilot);
+		final var page = new PagePilot<>(seleniumPilot, EngineSearchPage.class);
 		seleniumPilot.getDriver().navigate().to(engineSearch.queryUrl());
 		page.on(By.xpath(engineSearch.mainPageXPath()))
 				.failUnless()

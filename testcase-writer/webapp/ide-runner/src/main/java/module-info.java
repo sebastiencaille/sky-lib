@@ -1,12 +1,12 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked 
-module testcase.writer.webapp.ide.runner {
+module ch.scaille.testcase.writer.webapp.ide.runner {
 
     opens javatc_resources;
 
-    requires testcase.writer.webapp.backend;
-	requires testcase.writer.webapp.api.v0_.backend;
+    requires ch.scaille.testcase.writer.webapp.backend;
+	requires ch.scaille.testcase.writer.webapp.api.v0_.backend;
 
     requires spring.boot;
     requires spring.boot.autoconfigure;

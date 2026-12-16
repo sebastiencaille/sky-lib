@@ -1,5 +1,6 @@
 package ch.scaille.gui.swing;
 
+import ch.scaille.annotations.AI;
 import lombok.Getter;
 
 import java.awt.BasicStroke;
@@ -13,23 +14,26 @@ import java.awt.RenderingHints;
 import java.awt.geom.RoundRectangle2D;
 
 import javax.swing.JComponent;
- 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Widget Swing : rectangle aux angles arrondis avec un texte centré.
  */
 @Getter
+@AI
 public class TagComponent extends JComponent {
  
     private int cornerRadius;
     private Color borderColor;
     private float borderWidth;
+    @Nullable
     private String text;
     
     public TagComponent() {
         this.cornerRadius = 5;
         // TODO: theme
         this.borderColor = Color.BLACK;
-        this.borderWidth = 1;
+        this.borderWidth = 0;
         this.text = "";
         setFont(new Font(Font.SANS_SERIF, Font.BOLD, 16));
         setPreferredSize(new Dimension(10, 10));

@@ -8,7 +8,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.2.0</version>
+		<version>4.2.1</version>
 		<relativePath />
 	</parent>
 
@@ -24,8 +24,8 @@
 		<aspectj.version>1.9.27</aspectj.version>
 		<jackson-bom.version>3.3.1</jackson-bom.version>
 		<guava.version>33.8.0-jre</guava.version>
-		<logback.version>1.6.8</logback.version>
-		<mapstruct.version>1.7.0.Beta1</mapstruct.version>
+		<logback.version>1.6.10</logback.version>
+		<mapstruct.version>1.7.0.RC1</mapstruct.version>
 		<lombok.version>1.18.48</lombok.version>
 		<!--hibernate.version>7.1.7.Final</hibernate.version-->
 		<hibernate-validator.version>9.2.0.Final</hibernate-validator.version>
@@ -194,11 +194,6 @@
 				<groupId>org.openapitools</groupId>
 				<artifactId>jackson-databind-nullable</artifactId>
 				<version>0.2.13</version>
-			</dependency>
-			<dependency>
-				<groupId>org.jcommander</groupId>
-				<artifactId>jcommander</artifactId>
-				<version>3.0</version>
 			</dependency>
 		</dependencies>
 

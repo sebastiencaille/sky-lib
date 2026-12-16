@@ -1,12 +1,12 @@
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked
-module lib.gui.generators {
+module ch.scaille.lib.gui.generators {
 
 	exports ch.scaille.gui.mvc;
 	opens templates;
 
-    requires lib.annotations;
-    requires lib.utils;
-    requires transitive lib.generator.utils;
+    requires ch.scaille.lib.annotations;
+    requires ch.scaille.lib.utils;
+    requires transitive ch.scaille.lib.generator.utils;
 }

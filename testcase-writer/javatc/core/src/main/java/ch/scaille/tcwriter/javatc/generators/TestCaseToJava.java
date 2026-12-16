@@ -2,12 +2,10 @@ package ch.scaille.tcwriter.javatc.generators;
 
 import static ch.scaille.tcwriter.persistence.factory.DaoFactory.homeFolder;
 import static ch.scaille.util.helpers.LambdaExt.uncheckedC;
+import static java.util.List.of;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
-
-import com.beust.jcommander.JCommander;
-import com.beust.jcommander.Parameter;
 
 import ch.scaille.generators.util.GenerationMetadata;
 import ch.scaille.generators.util.Template;
@@ -16,21 +14,20 @@ import ch.scaille.tcwriter.model.TestCaseException;
 import ch.scaille.tcwriter.model.testcase.TestCase;
 import ch.scaille.tcwriter.persistence.IModelDao;
 import ch.scaille.tcwriter.persistence.factory.DaoFactory;
+import ch.scaille.util.helpers.ArgsParser;
+import lombok.Builder;
 
 public class TestCaseToJava {
 
+    @Builder
 	public static class Args {
-		@Parameter(names = { "--config", "-c" }, description = "Name of configuration")
-		public String configuration = "";
+		public String configuration;
 
-		@Parameter(names = { "--dictionary", "-d" }, description = "Name of test case dictionary")
-		public String tcDictionary = "default";
+		public String tcDictionary;
 
-		@Parameter(names = { "--template", "-t" }, description = "Name of test case template")
-		public String tcTemplate = "";
+		public String tcTemplate;
 
-		@Parameter(names = { "--testcase", "-tc" }, required = true, description = "Name of test case")
-		public String testCase = "";
+		public String testCase;
 	}
 
 	public TestCaseToJava(IModelDao modelDao) {
@@ -45,8 +42,13 @@ public class TestCaseToJava {
 
 	static void main(String[] args) throws IOException, TestCaseException {
 		final var generationMetadata = GenerationMetadata.fromCommandLine(TestCaseToJava.class, args);
-		final var mainArgs = new Args();
-		JCommander.newBuilder().addObject(mainArgs).build().parse(args);
+		final var mainArgs = ArgsParser.forBuilder(Args::builder) 
+            .optionalArgument(of("--config", "-c"), "Name of configuration", () -> "default", Args.ArgsBuilder::configuration)
+            .optionalArgument(of("--dictionary", "-d"), "Name of test case dictionary", null, Args.ArgsBuilder::tcDictionary)
+            .requiredArgument(of( "--template", "-t"), "Name of test case template",  Args.ArgsBuilder::tcTemplate)
+            .requiredArgument(of( "--testcase", "-tc"), "Name of test case",  Args.ArgsBuilder::testCase)
+            .parse(args)
+            .build();
 		
 		final var tcFile = mainArgs.testCase;
 

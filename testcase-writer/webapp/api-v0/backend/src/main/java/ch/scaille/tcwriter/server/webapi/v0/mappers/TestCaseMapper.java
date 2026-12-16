@@ -15,6 +15,8 @@ import ch.scaille.tcwriter.persistence.handlers.serdeser.Deserializers;
 import ch.scaille.tcwriter.persistence.handlers.serdeser.mixins.TestParameterValueMixin;
 import ch.scaille.tcwriter.persistence.handlers.serdeser.mixins.TestReferenceMixin;
 import ch.scaille.tcwriter.persistence.handlers.serdeser.mixins.TestStepMixin;
+import ch.scaille.tcwriter.server.mappers.DefaultMappers;
+
 import org.jspecify.annotations.Nullable;
 import org.mapstruct.Context;
 import org.mapstruct.Mapper;
@@ -23,9 +25,9 @@ import org.mapstruct.ReportingPolicy;
 import org.mapstruct.factory.Mappers;
 import org.openapitools.jackson.nullable.JsonNullable;
 
-@Mapper(unmappedTargetPolicy = ReportingPolicy.ERROR)
-
-public interface TestCaseMapper extends MetadataMapper {
+@Mapper(unmappedTargetPolicy = ReportingPolicy.ERROR, 
+	uses = { DefaultMappers.class, MetadataMapper.class })
+public interface TestCaseMapper {
 
     TestCaseMapper MAPPER = Mappers.getMapper(TestCaseMapper.class);
 
@@ -64,6 +66,7 @@ public interface TestCaseMapper extends MetadataMapper {
 
     @Mapping(target = "dictionary", ignore = true)
     @Mapping(target = "dynamicDescriptions", ignore = true)
+    @Mapping(target = "metadata", defaultExpression = "java(new Metadata())")
     ch.scaille.tcwriter.model.testcase.TestCase convertToModelNoRef(TestCase dto,
                                                                     @Context List<Consumer<ch.scaille.tcwriter.model.testcase.TestCase>> exportReferences);
 
@@ -75,6 +78,7 @@ public interface TestCaseMapper extends MetadataMapper {
     @Mapping(target = "actor", ignore = true)
     @Mapping(target = "role", ignore = true)
     @Mapping(target = "action", ignore = true)
+    @Mapping(target = "classifier", defaultExpression = "java(StepClassifier.ACTION)")
     ch.scaille.tcwriter.model.testcase.TestStep convertToModelNoRef(TestStep dto,
                                                                     @Context List<Consumer<ch.scaille.tcwriter.model.testcase.TestCase>> exportReferences);
 
@@ -92,6 +96,7 @@ public interface TestCaseMapper extends MetadataMapper {
 
     @DoIgnore
     @Mapping(target = "step", ignore = true)
+    @Mapping(target = "parameterType", defaultValue = "java.lang.String")
     ch.scaille.tcwriter.model.testcase.TestReference convertToModelNoRef(TestReference dto,
                                                                          @Context List<Consumer<ch.scaille.tcwriter.model.testcase.TestCase>> exportReferences);
 
@@ -109,6 +114,7 @@ public interface TestCaseMapper extends MetadataMapper {
     @DoIgnore
     @Mapping(target = "derivate", ignore = true)
     @Mapping(target = "parameterValueFactory", ignore = true)
+    @Mapping(target = "simpleValue", defaultValue = "")
     ch.scaille.tcwriter.model.testcase.TestParameterValue convertToModelNoRef(TestParameterValue dto,
                                                                               @Context List<Consumer<ch.scaille.tcwriter.model.testcase.TestCase>> exportReferences);
 

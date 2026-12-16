@@ -3,7 +3,7 @@ import org.jspecify.annotations.NullMarked;
 import ch.scaille.testing.api.TestBootstrapService;
 
 @NullMarked
-module lib.testing.core {
+module ch.scaille.lib.testing.core {
 
     exports ch.scaille.testing.api;
 	

@@ -116,14 +116,9 @@ public class JavaTestCaseGeneratorMojo extends AbstractMojo {
     private void generateTestCase(final TestCaseToJava generator,
                                   final String tcFile,
                                   final ModelDao modelDao) throws TestCaseException {
-        final var testcaseLocator = tcFile.split("\\.")[0];
-        final var testMetadata = modelDao.loadTestCaseMetadata(testcaseLocator);
-        final var dictionaries = modelDao.listDictionaries(testMetadata);
-        if (dictionaries.isEmpty()) {
-        	throw new IllegalStateException("No dictionary found in " + dictionaryFolder + " for " + testcaseLocator + '/' + testMetadata);
-        }
-	    final var dictionaryLocatorToLoad = Objects.requireNonNullElseGet(dictionaryLocator, () -> dictionaries.getFirst().getTransientId());
-        final var testCase = modelDao.readTestCase(testcaseLocator, modelDao.readTestDictionary(dictionaryLocatorToLoad)
+
+        final var dictionaryLocatorToLoad = Objects.requireNonNullElseGet(dictionaryLocator, () ->modelDao.findDictionaryOfTestCase(tcFile));
+        final var testCase = modelDao.readTestCase(tcFile, modelDao.readTestDictionary(dictionaryLocatorToLoad)
                         .orElseThrow(() -> new IllegalStateException("Dictionary not found")))
                 .orElseThrow(() -> new RuntimeException("Unable to find dictionary: " + dictionaryLocator));
         final var generationMetadata = new GenerationMetadata(JavaTestCaseGeneratorMojo.class,

@@ -14,7 +14,7 @@ import ch.scaille.util.persistence.DaoFactory.FsDsFactory;
 
 public record DaoFactory(ConfigDao configDao, ModelDao modelDao) {
 
-    public static String USER_RESOURCES = "userResources/";
+    public static final String USER_RESOURCES = "userResources/";
 
     public static String cp(String path) {
         return ch.scaille.util.persistence.DaoFactory.CP_DATASOURCE + USER_RESOURCES + path;

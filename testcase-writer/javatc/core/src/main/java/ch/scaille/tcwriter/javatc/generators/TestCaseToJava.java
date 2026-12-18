@@ -6,6 +6,7 @@ import static java.util.List.of;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Objects;
 
 import ch.scaille.generators.util.GenerationMetadata;
 import ch.scaille.generators.util.Template;
@@ -16,13 +17,16 @@ import ch.scaille.tcwriter.persistence.IModelDao;
 import ch.scaille.tcwriter.persistence.factory.DaoFactory;
 import ch.scaille.util.helpers.ArgsParser;
 import lombok.Builder;
+import org.jspecify.annotations.Nullable;
 
 public class TestCaseToJava {
 
     @Builder
 	public static class Args {
-		public String configuration;
+		@Builder.Default
+		public String configuration = "default";
 
+		@Nullable
 		public String tcDictionary;
 
 		public String tcTemplate;
@@ -43,8 +47,8 @@ public class TestCaseToJava {
 	static void main(String[] args) throws IOException, TestCaseException {
 		final var generationMetadata = GenerationMetadata.fromCommandLine(TestCaseToJava.class, args);
 		final var mainArgs = ArgsParser.forBuilder(Args::builder) 
-            .optionalArgument(of("--config", "-c"), "Name of configuration", () -> "default", Args.ArgsBuilder::configuration)
-            .optionalArgument(of("--dictionary", "-d"), "Name of test case dictionary", null, Args.ArgsBuilder::tcDictionary)
+            .optionalArgument(of("--config", "-c"), "Name of configuration", Args.ArgsBuilder::configuration)
+            .optionalArgument(of("--dictionary", "-d"), "Name of test case dictionary", Args.ArgsBuilder::tcDictionary)
             .requiredArgument(of( "--template", "-t"), "Name of test case template",  Args.ArgsBuilder::tcTemplate)
             .requiredArgument(of( "--testcase", "-tc"), "Name of test case",  Args.ArgsBuilder::testCase)
             .parse(args)
@@ -54,7 +58,9 @@ public class TestCaseToJava {
 
 		final var daoFactory = DaoFactory.withFolder(homeFolder());
 		final var modelDao = daoFactory.modelDao();
-		final var testDictionary = modelDao.readTestDictionary(mainArgs.tcDictionary)
+		final var testDictionary = modelDao
+				.readTestDictionary(Objects.requireNonNullElseGet(mainArgs.tcDictionary,
+						() -> modelDao.findDictionaryOfTestCase(tcFile)))
 				.orElseThrow(FileNotFoundException::new);
 		testDictionary.overrideTemplate(mainArgs.tcTemplate);
 		final var testCase = modelDao.readTestCase(tcFile, testDictionary)

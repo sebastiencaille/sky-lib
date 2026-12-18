@@ -18,7 +18,8 @@ public class CodeGeneratorParams implements ICodeGeneratorParams {
 
 	private String classPathFolder;
 
-	private String targetFolder;
+	@Builder.Default
+	private String targetFolder = "src/main/java";
 
 	private String scanPackage;
 
@@ -29,8 +30,8 @@ public class CodeGeneratorParams implements ICodeGeneratorParams {
         return ArgsParser.forBuilder(CodeGeneratorParams::builder)
                 .requiredArgument(of("-cp", "--cpFolder"), "ClassPath folder", CodeGeneratorParamsBuilder::classPathFolder)
                 .requiredArgument(of("-sp", "--scanPackage"), "Scanned java package (like, ch.scaille...)", CodeGeneratorParamsBuilder::scanPackage)
-                .optionalArgument(of("-t", "--targetFolder"), "Generated code target folder", () -> "src/main/java", CodeGeneratorParamsBuilder::targetFolder)
-                .optionalArgument(of("-tp", "--option"), "Target java package", null, CodeGeneratorParamsBuilder::targetPackage)
+                .optionalArgument(of("-t", "--targetFolder"), "Generated code target folder", CodeGeneratorParamsBuilder::targetFolder)
+                .optionalArgument(of("-tp", "--option"), "Target java package", CodeGeneratorParamsBuilder::targetPackage)
                 .parse(args)
                 .build();
 	}

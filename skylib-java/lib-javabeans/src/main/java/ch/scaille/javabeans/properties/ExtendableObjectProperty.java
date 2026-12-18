@@ -1,5 +1,6 @@
 package ch.scaille.javabeans.properties;
 
+import java.io.Serial;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.BiConsumer;
@@ -22,6 +23,7 @@ import lombok.Getter;
 public class ExtendableObjectProperty<T extends @Nullable Object, S extends ExtendableObjectProperty<T, S>>
         extends AbstractTypedProperty<T, S> {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     private final T defaultValue;

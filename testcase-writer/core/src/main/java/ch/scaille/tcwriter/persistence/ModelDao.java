@@ -96,7 +96,17 @@ public class ModelDao implements IModelDao {
         this.testCaseCodeRepo = daoFactory.loaderOf(String.class, modelConfig.getTcExportPath(),
                 testCaseCodeRegistry);
     }
-    
+
+    @Override
+    public @Nullable String findDictionaryOfTestCase(String testcaseLocator) {
+        final var testMetadata = loadTestCaseMetadata(testcaseLocator);
+        final var dictionaries = listDictionaries(testMetadata);
+        if (dictionaries.isEmpty()) {
+            throw new IllegalStateException("No dictionary found for " + testcaseLocator + '/' + testMetadata);
+        }
+       return dictionaries.getFirst().getTransientId();
+    }
+
     @Override
     @Nullable
     public Metadata loadDictionaryMetadata(String identifier) {

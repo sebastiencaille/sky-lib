@@ -55,7 +55,6 @@ public final class ArgsParser<B> {
      * @param action Receives the builder and the raw value (null for flags).
      */
         private record Argument<B>(List<String> names, @Nullable String description, boolean hasValue, boolean required,
-                                   @Nullable Supplier<String> defaultSupplier,
                                    BiConsumer<B, @Nullable String> action) {
  
             String displayName() {
@@ -89,20 +88,19 @@ public final class ArgsParser<B> {
 
     /** Optional option taking a value. {@code names}: comma-separated names, e.g. "-p,--port". */
     public ArgsParser<B> optionalArgument(List<String> names, String description,
-                                          @Nullable Supplier<String> defaultSupplier,
                                           BiConsumer<B, String> setter) {
-        return addArgument(names, description, false, defaultSupplier, setter);
+        return addArgument(names, description, false, setter);
     }
 
     /** Required option taking a value. */
     public ArgsParser<B> requiredArgument(List<String> names, String description,
                                           BiConsumer<B, String> setter) {
-        return addArgument(names, description, true, null, setter);
+        return addArgument(names, description, true, setter);
     }
 
     /** Option without a value (boolean): the setter receives {@code true} when the option is present. */
     public ArgsParser<B> flag(List<String> names, String description, Consumer<B> setter) {
-        final var opt = new Argument<B>(names, description, false, false, null, (b, _) -> setter.accept(b));
+        final var opt = new Argument<B>(names, description, false, false, (b, _) -> setter.accept(b));
         register(opt);
         return this;
     }
@@ -115,9 +113,8 @@ public final class ArgsParser<B> {
     }
 
     private ArgsParser<B> addArgument(List<String> names, String description, boolean required,
-                                      @Nullable Supplier<String> defaultSupplier,
                                       BiConsumer<B, String> setter) {
-        register(new Argument<>(names, description, true, required, defaultSupplier, setter));
+        register(new Argument<>(names, description, true, required, setter));
         return this;
     }
 
@@ -190,9 +187,6 @@ public final class ArgsParser<B> {
                 // Missing mandatory
                 throw new ArgsException("Missing mandatory parameter : " + opt.displayName());
                 
-            } else if (!opt.required && !seen.contains(opt) && opt.defaultSupplier != null) {
-                // default value
-                opt.action.accept(builder, opt.defaultSupplier.get());
             }
         }
     }

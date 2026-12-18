@@ -18,13 +18,14 @@ public class TCEditor {
 
     @Builder
 	public static class Args {
-		public String configuration;
+		@Builder.Default
+		public String configuration = TCConfig.DEFAULT;
 	}
 
 	static void main(final String[] args) {
 		final var mainArgs = ArgsParser.forBuilder(Args::builder)
                 .optionalArgument(of("-c", "--config"), "Name of configuration", 
-                        () -> TCConfig.DEFAULT, Args.ArgsBuilder::configuration)
+                        Args.ArgsBuilder::configuration)
                 .parse(args)
                 .build();
 

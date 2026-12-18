@@ -15,7 +15,9 @@ public interface IModelDao {
 	Template readTemplate(String templateName);
 
 
-	// ----------------------- Dictionary -----------------------
+    @Nullable String findDictionaryOfTestCase(String testcaseLocator);
+
+    // ----------------------- Dictionary -----------------------
 	@Nullable
 	Metadata loadDictionaryMetadata(String identifier);
 

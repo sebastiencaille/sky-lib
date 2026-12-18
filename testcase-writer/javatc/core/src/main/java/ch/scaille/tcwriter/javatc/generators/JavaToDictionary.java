@@ -21,7 +21,8 @@ public class JavaToDictionary extends AbstractGenerator<TestDictionary> {
 
     @Builder
 	public static class Args {
-		public String configuration;
+		@Builder.Default
+		public String configuration = "default";
 
 		public String sourcePackage;
 
@@ -49,7 +50,7 @@ public class JavaToDictionary extends AbstractGenerator<TestDictionary> {
 
 	static void main(final String[] args) {
 		final var mainArgs = ArgsParser.forBuilder(Args::builder)
-                .optionalArgument(of("-c", "--configName"), "Name of configuration", () -> "default", Args.ArgsBuilder::configuration)
+                .optionalArgument(of("-c", "--configName"), "Name of configuration", Args.ArgsBuilder::configuration)
                 .requiredArgument(of("-sp", "--sourcePackage"), "Source package", Args.ArgsBuilder::sourcePackage)
                 .requiredArgument(of("-d", "--dictionaryName"), "Name of dictionary", Args.ArgsBuilder::classifier)
                 .parse(args)

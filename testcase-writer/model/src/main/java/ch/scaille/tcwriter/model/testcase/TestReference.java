@@ -47,7 +47,7 @@ public class TestReference extends TestParameterFactory {
 
     public TestObjectDescription toDescription() {
         return new TestObjectDescription("[" + getName() + " from step " + getStep().getOrdinal() + "] " + description,
-                description);
+                Objects.requireNonNull(description, ""));
     }
 
     @Override

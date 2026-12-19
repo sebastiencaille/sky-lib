@@ -6,6 +6,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.ObjIntConsumer;
 import java.util.function.Supplier;
 
 /**
@@ -62,7 +63,7 @@ public final class ArgsParser<B> {
             }
         }
 
-    public static <B> BiConsumer<B, String> toInt(BiConsumer<B, Integer> classPathFolder) {
+    public static <B> BiConsumer<B, String> toInt(ObjIntConsumer<B> classPathFolder) {
         return (b, v) -> classPathFolder.accept(b, Integer.parseInt(v));
     }
 
@@ -143,8 +144,9 @@ public final class ArgsParser<B> {
         final var seen = new HashSet<>();
         boolean endOfOptions = false;
 
-        for (int argPos = 0; argPos < args.length; argPos++) {
-            final var arg = args[argPos];
+        final var remainingArgs = new ArrayList<>(List.of(args));
+        while (!remainingArgs.isEmpty()) {
+            final var arg = remainingArgs.removeFirst();
 
             // Anything that is not an option (or follows "--") is a positional argument.
             // A lone "-" is conventionally treated as positional (stdin/stdout).
@@ -169,18 +171,15 @@ public final class ArgsParser<B> {
             final var argument = byName.computeIfAbsent(name, 
                     n -> { throw new ArgsException("Unknown parameter : " + n); });
             
-            processArgument(args, argument, inlineValue, argPos, builder);
-            if (argument.hasValue()) {
-                argPos++;
-            }
+            processArgument(remainingArgs, argument, inlineValue, builder);
             seen.add(argument);
         }
 
-        postProcessArguments(seen, builder);
+        postProcessArguments(seen);
         return builder;
     }
 
-    private void postProcessArguments(HashSet<Object> seen, B builder) {
+    private void postProcessArguments(HashSet<Object> seen) {
         for (final var opt : arguments) {
             
             if (opt.required && !seen.contains(opt)) {
@@ -191,23 +190,23 @@ public final class ArgsParser<B> {
         }
     }
 
-    private static <B> void processArgument(String[] args, Argument<B> argument, @Nullable String inlineValue, 
-                                           int argPos, B builder) {
+    private static <B> void processArgument(List<String> remainingArgs, Argument<B> argument,
+                                            @Nullable String inlineValue, B builder) {
+        var parameterValue = inlineValue;
         if (argument.hasValue) {
-            String value = inlineValue;
-            if (value == null) {
-                if (argPos + 1 >= args.length || args[argPos + 1].startsWith("-")) {
-                    throw new ArgsException("Missing value for parameter " + argument.names);
+            if (parameterValue == null && !remainingArgs.isEmpty()) {
+                final var val = remainingArgs.removeFirst();
+                if (!val.startsWith("-")) {
+                    parameterValue = val;
                 }
-                value = args[argPos + 1];
             }
-            argument.action.accept(builder, value);
-        } else {
             if (inlineValue != null) {
-                throw new ArgsException("The parameter " + argument.names + " does not accept any value");
+                throw new ArgsException("The parameter " + argument.names + " requires a value");
             }
-            argument.action.accept(builder, null);
+        } else if (inlineValue != null) {
+            throw new ArgsException("The parameter " + argument.names + " does not accept any value");
         }
+        argument.action.accept(builder, parameterValue);
     }
 
     private void handlePositional(B builder, String arg) {

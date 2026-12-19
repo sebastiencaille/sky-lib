@@ -5,6 +5,7 @@ import java.util.List;
 
 import ch.scaille.dataflowmgr.generator.writers.AbstractFlowVisitor.CallContext;
 import ch.scaille.dataflowmgr.generator.writers.IFlowGenerator.BaseGenContext;
+import org.jspecify.annotations.Nullable;
 
 public class FlowGeneratorVisitor<T> {
 

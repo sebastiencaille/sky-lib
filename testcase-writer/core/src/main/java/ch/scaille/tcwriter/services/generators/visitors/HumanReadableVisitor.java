@@ -137,30 +137,45 @@ public class HumanReadableVisitor {
 			.toArray();
 		final var emptySegments = remerge(humanReadable.replace("%s", "").splitWithDelimiters("\\\\?[\\[\\]|]", 10));
 		final var replacedSegments = remerge(humanReadable.formatted(escapedTexts).splitWithDelimiters("\\\\?[\\[\\]|]", 10));
-		final var resultBuilder = new StringBuilder(replacedSegments.getFirst());
-		for (int i = 1; i < replacedSegments.size(); i++) {
-			final var current = replacedSegments.get(i);
-			if ("[".equals(replacedSegments.get(i - 1))) {
-				final var next = (i + 1 < emptySegments.size()) ? emptySegments.get(i + 1) : "";
-				final var next2 = (i + 2 < emptySegments.size()) ? emptySegments.get(i + 2) : "";
-				final var next3 = (i + 3 < emptySegments.size()) ? emptySegments.get(i + 3) : "";
-				if (!current.equals(emptySegments.get(i))) {
-					resultBuilder.append(current);
-				} else if ("|".equals(next)) {
-					resultBuilder.append(next2);
-					i += 2;
-				}
-				if (!"]".equals(next) && !"]".equals(next3)) {
-					throw new IllegalStateException("Missing ]");
-				}
-			} else if (!"|".equals(current) && !"[".equals(current) && !"]".equals(current)) {
-				resultBuilder.append(current);
+		final var resultBuilder = new StringBuilder();
+		while (!replacedSegments.isEmpty()) {
+			final var currentReplaced = consumeNext(emptySegments, replacedSegments);
+			if ("[".equals(currentReplaced)) {
+				resultBuilder.append(processConditionalSegment(emptySegments, replacedSegments));
+			} else {
+				resultBuilder.append(currentReplaced);
 			}
 		}
 		return resultBuilder.toString()
 				.replace("\\[", "[")
 				.replace("\\]", "]")
 				.replace("\\|", "|");
+	}
+
+	private static String consumeNext(List<String> emptySegments, List<String> replacedSegments) {
+		emptySegments.removeFirst();
+		return replacedSegments.removeFirst();
+	}
+
+	private static String processConditionalSegment(List<String> emptySegments, List<String> replacedSegments) {
+		final var currentReplaced = (replacedSegments.isEmpty()) ? "" : replacedSegments.removeFirst();
+		final var currentEmpty = (emptySegments.isEmpty()) ? "" : emptySegments.removeFirst();
+		var next = consumeNext(emptySegments, replacedSegments);
+		final String emptyReplacement;
+		if ("|".equals(next)) {
+			emptyReplacement = consumeNext(emptySegments, replacedSegments);
+			next =  consumeNext(emptySegments, replacedSegments);
+		} else {
+			emptyReplacement = "";
+		}
+		if (!"]".equals(next)) {
+			throw new IllegalStateException("Missing ]");
+		}
+		if (!currentReplaced.equals(currentEmpty)) {
+			return currentReplaced;
+		} else {
+			return emptyReplacement;
+		}
 	}
 
 	public String processAllSteps() {

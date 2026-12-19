@@ -18,10 +18,10 @@ import java.util.function.Supplier;
 /**
  * Allows to pilot application using an interface that provides WebElements.
  * <br>
- * Examples, for PageComponents page with <code>@Find(@FindBy(id = "myComponent")) WebElement myComponent()</code>:
+ * Examples, for PageComponents page with {@code @Find(@FindBy(id = "myComponent")) WebElement myComponent()}:
  * <ul>
- *     <li><code>on(find(page::myComponents)). ...</code></li>
- *     <li><code>get(page::myComponents).click() ...</code></li>
+ *     <li>{@code on(find(page::myComponents)). ...}</li>
+ *     <li>{@code get(page::myComponents).click() ...}</li>
  * </ul>
  *
  * @param <T> the type of the Page Components interfaces

@@ -1,5 +1,7 @@
 package ch.scaille.dataflowmgr.model;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -19,6 +21,7 @@ public class Processor extends WithId {
 		private final ProcessorCall processorCall;
 		private final List<CallRule> rules = new ArrayList<>();
 		private final List<ExternalAdapter> adapters = new ArrayList<>();
+		@Nullable
 		private String toDataPoint;
 
 		public Builder(final String fromDataPoint, final ProcessorCall processorCall) {

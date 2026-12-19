@@ -8,4 +8,10 @@
 		<version>${revision}</version>
 	</parent>
 	<artifactId>data-flow-annotations</artifactId>
+    <dependencies>
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+        </dependency>
+    </dependencies>
 </project>

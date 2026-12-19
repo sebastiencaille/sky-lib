@@ -37,7 +37,7 @@ public class ConditionalFlowCtrlGenerator extends AbstractFlowGenerator {
 	}
 
 	@Override
-	public void generate(BaseGenContext<Void> genContext, CallContext context) {
+	public void generate(BaseGenContext<Object> genContext, CallContext context) {
 		visitor.setConditional(context.outputDataPoint);
 
 		visitActivators(context);

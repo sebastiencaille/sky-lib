@@ -16,7 +16,7 @@ public class ProcessorCallGenerator extends AbstractFlowGenerator {
 	}
 
 	@Override
-	public void generate(BaseGenContext<Void> genContext, CallContext context) {
+	public void generate(BaseGenContext<Object> genContext, CallContext context) {
 		visitor.visitExternalAdapters(context, context.unprocessedAdapters(context.callAdapters));
 		if (context.isExit()) {
 			// Exit only has adapters

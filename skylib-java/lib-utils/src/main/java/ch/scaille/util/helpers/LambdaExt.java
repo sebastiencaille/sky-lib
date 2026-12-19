@@ -13,7 +13,6 @@ public class LambdaExt {
 	private LambdaExt() {
 	}
 
-
 	@FunctionalInterface
 	public interface RunnableWithException<E extends Exception> {
 		void execute() throws E;
@@ -193,6 +192,7 @@ public class LambdaExt {
 	}
 
 	public static <T> void emptyC(T ignored) {
+		// do nothing
 	}
 
 	public static <T> boolean trueP(T ignored) {

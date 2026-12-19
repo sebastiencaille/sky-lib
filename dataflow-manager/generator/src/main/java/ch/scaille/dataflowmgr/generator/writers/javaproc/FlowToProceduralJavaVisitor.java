@@ -17,7 +17,7 @@ public class FlowToProceduralJavaVisitor extends AbstractJavaFlowVisitor {
 
 	private final JavaCodeGenerator<RuntimeException> generator = JavaCodeGenerator.inMemory();
 
-	private final FlowGeneratorVisitor<Void> flowGeneratorVisitor = new FlowGeneratorVisitor<>();
+	private final FlowGeneratorVisitor<Object> flowGeneratorVisitor = new FlowGeneratorVisitor<>();
 
 	public FlowToProceduralJavaVisitor(final Flow flow, final String packageName, final Template template) {
 		super(flow, packageName, template);

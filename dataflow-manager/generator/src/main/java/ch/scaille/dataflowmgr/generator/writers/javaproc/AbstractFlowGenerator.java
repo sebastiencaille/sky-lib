@@ -3,7 +3,7 @@ package ch.scaille.dataflowmgr.generator.writers.javaproc;
 import ch.scaille.dataflowmgr.generator.writers.IFlowGenerator;
 import ch.scaille.generators.util.JavaCodeGenerator;
 
-public abstract class AbstractFlowGenerator implements IFlowGenerator<Void> {
+public abstract class AbstractFlowGenerator implements IFlowGenerator<Object> {
 
 	protected final FlowToProceduralJavaVisitor visitor;
 

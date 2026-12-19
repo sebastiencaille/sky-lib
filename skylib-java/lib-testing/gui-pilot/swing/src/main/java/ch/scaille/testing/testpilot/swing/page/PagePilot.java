@@ -5,12 +5,13 @@ import ch.scaille.testing.testpilot.swing.SwingPilot;
 import ch.scaille.util.helpers.LambdaExt;
 
 /**
- * Inspired by the Selenium's Page concept
- * 
- * @author scaille
- *
+ * Allows to define an interface containing methods annotated with {@code ByName}
  */
 public class PagePilot {
+
+	private PagePilot() {
+		// cannot
+	}
 
     public static <T> T of(SwingPilot pilot, Class<T> componentIface) {
 		return ComponentProxy.forPage(componentIface, ByName.class,

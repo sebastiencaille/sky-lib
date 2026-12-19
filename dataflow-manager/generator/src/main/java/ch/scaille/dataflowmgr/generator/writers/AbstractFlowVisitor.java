@@ -26,7 +26,7 @@ public abstract class AbstractFlowVisitor {
 		public final String inputDataPoint;
 		public final String inputDataType;
 		public final String outputDataPoint;
-		private List<Processor> reverseDeps;
+		private List<Processor> reverseDeps = List.of();
 
 		public CallContext(final Processor processor, final String inputDataType) {
 			this.processor = processor;

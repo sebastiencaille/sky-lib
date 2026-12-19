@@ -4,8 +4,10 @@ import java.util.LinkedHashMap;
 
 public class ProcessorCall extends Call implements DerivableCall<ProcessorCall> {
 
-	public ProcessorCall(final String name, final String methodName, final LinkedHashMap<String, String> parameters,
-	                     final String returnType) {
+    public static final ProcessorCall NONE = new ProcessorCall("none", "none", new LinkedHashMap<>(), "none");
+
+    public ProcessorCall(final String name, final String methodName, final LinkedHashMap<String, String> parameters,
+                         final String returnType) {
 		super(name, methodName, parameters, returnType);
 	}
 

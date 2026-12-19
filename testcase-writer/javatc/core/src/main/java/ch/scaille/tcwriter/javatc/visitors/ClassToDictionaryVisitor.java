@@ -61,8 +61,8 @@ public class ClassToDictionaryVisitor {
 		accumulateApiMethods(roleClass, roleMethods);
 
 		for (final var actionMethod : roleMethods) {
-			final var returnType = (actionMethod.getReturnType() != Void.class) ? actionMethod.getReturnType().getName()
-					: null;
+			final var returnType = (actionMethod.getReturnType() == Void.class) ?
+					null : actionMethod.getReturnType().getName();
 
 			final var classifiers = computeClassifiers(actionMethod);
 			final var testAction = new TestAction(methodKey(actionMethod), actionMethod.getName(), returnType,

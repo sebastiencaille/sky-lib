@@ -7,6 +7,7 @@ import ch.scaille.dataflowmgr.generator.writers.IFlowGenerator;
 import ch.scaille.dataflowmgr.model.Call;
 import ch.scaille.dataflowmgr.model.Processor;
 import ch.scaille.generators.util.JavaCodeGenerator;
+import org.jspecify.annotations.Nullable;
 
 public abstract class AbstractFlowGenerator implements IFlowGenerator<AbstractFlowGenerator.GenContext> {
 
@@ -33,7 +34,7 @@ public abstract class AbstractFlowGenerator implements IFlowGenerator<AbstractFl
 	}
 
 	protected void addCallBuilder(AbstractFlowVisitor.CallContext context, String variableName, String description,
-								  String callType, String conditionFactory, Call call, String defaultValue) {
+								  String callType, String conditionFactory, Call call, @Nullable String defaultValue) {
 		variableName = variableName.replace('.', '_');
 		final var returnType = switch(call.getReturnType()) {
 			case "boolean" -> "Boolean";

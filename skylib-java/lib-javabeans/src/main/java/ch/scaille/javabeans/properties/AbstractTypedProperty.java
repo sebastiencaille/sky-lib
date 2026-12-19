@@ -38,8 +38,6 @@ public abstract class AbstractTypedProperty<T extends @Nullable Object, S extend
 
     protected abstract T replaceValue(T newValue);
 
-    public abstract T getObjectValue();
-
     protected AbstractTypedProperty(final String name, final IPropertiesOwner model) {
         super(name, model.getPropertySupport());
         setErrorNotifier(model.getErrorNotifier());

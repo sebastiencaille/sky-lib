@@ -33,6 +33,9 @@ import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.PageFactoryFinder;
 import org.openqa.selenium.support.pagefactory.AbstractAnnotations;
 
+/**
+ * Derived from Selenium's Annotation
+ */
 public class ObjectAnnotations extends AbstractAnnotations {
     private final Annotation[] annotations;
     private final String name;
@@ -48,8 +51,8 @@ public class ObjectAnnotations extends AbstractAnnotations {
     @Nullable
     private <A extends Annotation> A locate(Class<A> annotationClazz, Predicate<A> filter) {
         for (final var annotation : annotations) {
-            if (annotation.annotationType().equals(annotationClazz) && filter.test((A)annotation)) {
-                return (A) annotation;
+            if (annotation.annotationType().equals(annotationClazz) && filter.test(annotationClazz.cast(annotation))) {
+                return annotationClazz.cast(annotation);
             }
         }
         return null;
@@ -86,21 +89,21 @@ public class ObjectAnnotations extends AbstractAnnotations {
 
     @Nullable
     private By getAns() {
-        for (Annotation annotation : annotations) {
+        for (final var annotation : annotations) {
             if (annotation instanceof FindBy ann && Find.UNSET_FIND_BY.equals(ann.id())) {
                 continue;
             }
-            AbstractFindByBuilder builder = null;
+            AbstractFindByBuilder<Annotation> builder = null;
             if (annotation.annotationType().isAnnotationPresent(PageFactoryFinder.class)) {
                 try {
                     builder =
-                            annotation
+                            (AbstractFindByBuilder<Annotation>) annotation
                                     .annotationType()
                                     .getAnnotation(PageFactoryFinder.class)
                                     .value()
                                     .getDeclaredConstructor()
                                     .newInstance();
-                } catch (ReflectiveOperationException e) {
+                } catch (ReflectiveOperationException _) {
                     // Fall through.
                 }
             }

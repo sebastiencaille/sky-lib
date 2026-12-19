@@ -4,7 +4,6 @@ import static ch.scaille.javabeans.properties.Configuration.persistent;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import ch.scaille.javabeans.properties.*;
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,7 +21,6 @@ import ch.scaille.javabeans.persisters.Persisters;
 
 import java.util.Objects;
 
-@NullMarked
 class ModelBasicTest {
 
 	private static class TestGuiModel extends GuiModel {

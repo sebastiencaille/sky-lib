@@ -10,13 +10,9 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Stream;
 
-import ch.scaille.dataflowmgr.model.Call;
-import ch.scaille.dataflowmgr.model.Processor;
-import ch.scaille.dataflowmgr.model.CallRule;
+import ch.scaille.dataflowmgr.model.*;
 import ch.scaille.dataflowmgr.model.CallRule.Type;
-import ch.scaille.dataflowmgr.model.GenericCall;
-import ch.scaille.dataflowmgr.model.IFlowCheck;
-import ch.scaille.dataflowmgr.model.WithId;
+import org.jspecify.annotations.Nullable;
 
 public class ConditionalFlowCtrl extends WithId implements IFlowCheck {
 
@@ -24,6 +20,7 @@ public class ConditionalFlowCtrl extends WithId implements IFlowCheck {
 
 		private final List<Processor.Builder> calls = new ArrayList<>();
 
+		@Nullable
 		private String check;
 
 		private final String name;
@@ -60,7 +57,7 @@ public class ConditionalFlowCtrl extends WithId implements IFlowCheck {
 			return findDefaultCall()
 					.orElseGet(() -> {
 						final var firstCall = calls.getFirst().build();
-						return new Processor.Builder(firstCall.fromDataPoint(), null).as(firstCall.toDataPoint());
+						return new Processor.Builder(firstCall.fromDataPoint(), ProcessorCall.NONE).as(firstCall.toDataPoint());
 					});
 		}
 
@@ -109,6 +106,7 @@ public class ConditionalFlowCtrl extends WithId implements IFlowCheck {
 	}
 
 	@Override
+	@Nullable
 	public String getCheck() {
 		return config.check;
 	}

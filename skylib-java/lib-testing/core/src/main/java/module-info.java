@@ -15,7 +15,7 @@ module ch.scaille.lib.testing.core {
 	requires spring.context;
 	requires spring.beans;
 	requires spring.boot.autoconfigure;
-	requires lombok;
+	requires static lombok;
 
     uses TestBootstrapService;
 

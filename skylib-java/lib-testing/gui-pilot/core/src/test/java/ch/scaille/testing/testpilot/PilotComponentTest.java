@@ -7,13 +7,11 @@ import java.util.Optional;
 
 import ch.scaille.testing.testpilot.builder.AssertionBuilder;
 import ch.scaille.util.helpers.DelayFunction;
-import org.jspecify.annotations.NullMarked;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import ch.scaille.util.helpers.Poller;
 
-@NullMarked
 class PilotComponentTest {
 
 	private static final String TEST_TEXT = "Hello";

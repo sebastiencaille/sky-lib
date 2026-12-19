@@ -2,6 +2,7 @@ package ch.scaille.dataflowmgr.runtime.rx;
 
 import ch.scaille.util.helpers.Logs;
 import io.reactivex.rxjava3.core.Maybe;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,8 +37,10 @@ public class AbstractFlow {
     }
 
     public static class DataPoint<D> {
+        @Nullable
         protected D output = null;
 
+        @Nullable
         public D getOutput() {
             return output;
         }

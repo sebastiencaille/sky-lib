@@ -19,7 +19,6 @@ import ch.scaille.gui.model.views.IListView;
 import ch.scaille.gui.model.views.ListViews;
 import ch.scaille.gui.swing.model.ListModelTableModel;
 
-@NullMarked
 class ListModelBasicTest {
 
 	private static final Comparator<TestObject> COMPARE = comparingInt(TestObject::getVal);

@@ -6,11 +6,13 @@ import ch.scaille.dataflowmgr.annotations.ExternalAdapters;
 import ch.scaille.dataflowmgr.examples.simple.annotations.ExampleApi;
 import ch.scaille.dataflowmgr.examples.simple.annotations.ExampleApis;
 import ch.scaille.dataflowmgr.examples.simple.dto.MyData;
+import org.jspecify.annotations.Nullable;
 
 @ExternalAdapters
 @ExampleApi(ExampleApis.SIMPLE_EXTERNAL_ADAPTER)
 public class SimpleExternalAdapter {
 
+	@Nullable
 	private String output;
 
 	public void reset() {
@@ -33,6 +35,7 @@ public class SimpleExternalAdapter {
 		this.output = Objects.requireNonNull(result, "Result must not be null").output();
 	}
 
+	@Nullable
 	public String getOutput() {
 		return output;
 	}

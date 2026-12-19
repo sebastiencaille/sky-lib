@@ -15,6 +15,7 @@ import ch.scaille.dataflowmgr.model.ExternalAdapter;
 import ch.scaille.dataflowmgr.model.Flow;
 import ch.scaille.dataflowmgr.model.WithId;
 import ch.scaille.generators.util.DotFileGenerator;
+import org.jspecify.annotations.Nullable;
 
 public class FlowToDotVisitor extends AbstractFlowVisitor {
 
@@ -25,11 +26,11 @@ public class FlowToDotVisitor extends AbstractFlowVisitor {
 		 String label,
 		 DotFileGenerator.Shape shape) {
 
-		public Node(final String name, final String label, String enhancer, final DotFileGenerator.Shape shape) {
+		public Node(final String name, final String label, @Nullable String enhancer, final DotFileGenerator.Shape shape) {
 			this(name, enhancedLabel(label, enhancer), shape);
 		}
 
-		private static String enhancedLabel(String aLabel, String enhancer) {
+		private static String enhancedLabel(String aLabel, @Nullable String enhancer) {
 			final var shortLabel = aLabel.substring(aLabel.lastIndexOf('.') + 1);
 			return (enhancer != null) ? enhancer.replace("$", shortLabel) : shortLabel;
 		}
@@ -130,6 +131,7 @@ public class FlowToDotVisitor extends AbstractFlowVisitor {
 		return dotGenerator;
 	}
 
+	@Nullable
 	private String computeColor(final Node node) {
 		final boolean compare = !graph.expected.isEmpty();
 		String color = null;

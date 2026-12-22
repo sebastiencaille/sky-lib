@@ -24,7 +24,7 @@
 		<dependency>
 			<groupId>org.aspectj</groupId>
 			<artifactId>aspectjrt</artifactId>
-			<scope>runtime</scope>
+			<scope>provided</scope>
 		</dependency>
 
 		<dependency>
@@ -41,7 +41,17 @@
 				<artifactId>aspectj-maven-plugin</artifactId>
 				<configuration>
 					<aspectLibraries combine.self="override" />
+					<additionalCompilerArgs>
+
+					</additionalCompilerArgs>
 				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>org.aspectj</groupId>
+						<artifactId>aspectjrt</artifactId>
+						<version>${aspectj.version}</version>
+					</dependency>
+				</dependencies>
 			</plugin>
 		</plugins>
 	</build>

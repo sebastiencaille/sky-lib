@@ -1,10 +1,12 @@
 package ch.scaille.util.helpers;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.Writer;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.logging.LogManager;
 import java.util.logging.Level;
@@ -15,6 +17,10 @@ public interface Logs {
 
 	static Logger of(String logger) {
 		return Logger.getLogger(logger);
+	}
+
+	static Logger of(Object obj) {
+		return Logger.getLogger(obj.getClass().getName());
 	}
 
 	static Writer streamOf(Class<?> clazz, Level level) {
@@ -57,6 +63,11 @@ public interface Logs {
 		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("logging.properties")) {
 			LogManager.getLogManager().readConfiguration(in);
 		}
+	}
+
+	static <T extends @Nullable Object> T logObj(T value, Consumer<T> logging) {
+		logging.accept(value);
+		return value;
 	}
 
 }

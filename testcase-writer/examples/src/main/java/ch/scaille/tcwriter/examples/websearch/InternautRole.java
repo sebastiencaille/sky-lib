@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Assertions;
 import ch.scaille.tcwriter.annotations.TCApi;
 import ch.scaille.tcwriter.annotations.TCRole;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
@@ -28,10 +27,9 @@ public class InternautRole extends Assertions {
 		page.on(By.xpath(engineSearch.mainPageXPath()))
 				.failUnless()
 				.applied(mainPage ->
-					mainPage.findElements(By.xpath("//h2/a")).stream()
-							.filter(element -> matcher.matcher().test(element.getText()))
-							.findFirst()
-                            .ifPresentOrElse(WebElement::click, () -> fail("No link found")));
+					mainPage.findElements(By.xpath(matcher.matcher().apply(engineSearch.linkXPath())))
+						.getFirst()
+						.click());
         Assertions.assertFalse(page.on(By.xpath(engineSearch.mainPageXPath()))
 				.withConfig(c -> c.timeout(Duration.of(3, ChronoUnit.SECONDS)))
 				.evaluateThat()

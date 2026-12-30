@@ -27,7 +27,7 @@ public class WebSearchTest extends AbstractWebSearchTest {
 
 		TestCaseRecorderAspect.setRecorder(null);
 		
-		internaut.search(EngineSearchSelector.duckDuckGo("Duck"), MatcherDto.startsWith("Duck "));
+		internaut.search(EngineSearchSelector.wikipedia("Duck"), MatcherDto.startsWith("Duck "));
 	}
 
 }
